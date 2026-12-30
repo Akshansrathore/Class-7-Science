@@ -1,0 +1,2505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="riso">
+  <title>Class 7 Science Complete Revision — Living Systems, Forests & Physical Forces</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Riso style tokens */
+      --background: #f7f3ea;
+      --surface-container-low: #ffffff;
+      --surface-container: #efe8d8;
+      --surface-container-high: #fff8b3;
+
+      --on-surface: #1d2a5a;
+      --on-surface-variant: #3d4775;
+
+      --outline: #1d2a5a;
+      --outline-variant: #c3c6d9;
+
+      --primary: #006aa8;
+      --on-primary: #ffffff;
+      --primary-container: #ffe800;
+      --on-primary-container: #1d2a5a;
+      --secondary: #ff52b4;
+      --tertiary: #d00074;
+      --error: #c0262d;
+      --on-error: #ffffff;
+
+      --data-1: #0078bf;
+      --data-2: #d00074;
+      --data-3: #1d2a5a;
+      --data-4: #d9531e;
+      --data-context: #b4b8cc;
+
+      --font-headline: 'Archivo', sans-serif;
+      --font-body: 'Work Sans', sans-serif;
+      --font-label: 'Space Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      --misregister: 3px 2px 0 rgb(255 82 180 / 0.85);
+      --ink-border: 2px solid var(--outline);
+      --offset-pink: 5px 5px 0 var(--secondary);
+      --offset-blue: 5px 5px 0 var(--primary);
+      --offset-sm: 3px 3px 0 var(--primary);
+      --offset-sm-pink: 3px 3px 0 var(--secondary);
+      --halftone: radial-gradient(rgb(29 42 90 / 0.07) 1px, transparent 1.2px);
+      --halftone-size: 6px 6px;
+
+      /* 2. Shared semantic & foundation tokens */
+      --positive: #0d7a47;
+      --on-positive: #ffffff;
+      --positive-bg: #e4f6ec;
+      --error-bg: #fdeaea;
+      --warning: #9a5b00;
+      --warning-bg: #fff3d6;
+      --focus: var(--primary);
+
+      /* Narrative type scale */
+      --display-size: clamp(2.45rem, 1.4rem + 3.8vw, 4.4rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.45rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      background-image: var(--halftone);
+      background-size: var(--halftone-size);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 { margin: 0; }
+    p { margin: 0; max-width: 65ch; }
+
+    .misregister {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 1.02;
+      color: var(--primary);
+      text-shadow: var(--misregister);
+    }
+
+    .display-title {
+      font-size: var(--display-size);
+      margin-block: var(--space-sm) var(--space-md);
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      margin-block: var(--space-xs) var(--space-sm);
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+    }
+
+    .stamp {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-sm);
+      line-height: 1.3;
+    }
+
+    .stamp-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--ink-border);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--tertiary);
+    }
+
+    .highlight-flood {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0 var(--space-xs);
+      font-weight: 600;
+    }
+
+    /* Links */
+    a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: var(--secondary);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+    }
+    a:hover {
+      color: var(--on-surface);
+    }
+
+    /* Ink blocks */
+    .ink-block {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-lg);
+    }
+
+    .ink-block.alt-yellow {
+      background: var(--surface-container-high);
+      box-shadow: var(--offset-blue);
+    }
+
+    .ink-block.recessed {
+      background: var(--surface-container);
+      box-shadow: var(--offset-sm);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .card-grid > .ink-block:nth-child(even) {
+      background: var(--surface-container-high);
+      box-shadow: var(--offset-blue);
+    }
+
+    /* Two-column asymmetric splits */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .split-layout-reverse {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Section divider */
+    .section-rule {
+      border: 0;
+      border-top: 2px solid var(--outline);
+      margin: var(--space-md) 0;
+    }
+
+    /* Masthead & Navigation */
+    .masthead {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: 2px solid var(--outline);
+    }
+
+    .lede {
+      font-size: clamp(1.1rem, 1.02rem + 0.35vw, 1.28rem);
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+    }
+
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-top: var(--space-xs);
+    }
+
+    .jump-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--ink-border);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--offset-sm);
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .jump-pill:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--primary);
+    }
+
+    /* Key figures row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .kpi-tile {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: clamp(2rem, 1.5rem + 1.8vw, 2.85rem);
+      line-height: 1.05;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-note {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--secondary);
+      color: var(--on-surface);
+      box-shadow: var(--offset-sm);
+    }
+
+    .btn-primary:hover {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--primary);
+    }
+
+    .btn-primary:active {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+
+    .btn-secondary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-sm);
+    }
+
+    .btn-secondary:hover {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--primary);
+    }
+
+    .btn-outline {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--offset-sm-pink);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-container-high);
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--secondary);
+    }
+
+    .btn-outline[aria-pressed="true"],
+    .btn-secondary[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: 2px 2px 0 var(--secondary);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table.riso-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    .riso-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 2px solid var(--outline);
+      color: var(--on-surface);
+    }
+
+    .riso-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    .riso-table tbody tr.row-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    /* Section wrapper */
+    .chapter-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+
+    .chapter-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Interactive stage panels */
+    .lab-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .diagram-frame {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 260px;
+    }
+
+    .diagram-frame svg {
+      width: 100%;
+      height: auto;
+      max-height: 360px;
+      display: block;
+    }
+
+    .readout-box {
+      background: var(--surface-container-high);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Inputs & sliders */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    /* Quiz / Marathon Poll Cards */
+    .poll-card {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-blue);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .poll-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .poll-option {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      font-weight: 600;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      box-shadow: 2px 2px 0 var(--outline);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .poll-option:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--outline);
+    }
+
+    .poll-option.is-correct {
+      background: var(--positive-bg);
+      color: var(--on-surface);
+      box-shadow: 3px 3px 0 var(--positive);
+    }
+
+    .poll-option.is-wrong {
+      background: var(--error-bg);
+      color: var(--error);
+      box-shadow: 3px 3px 0 var(--error);
+    }
+
+    .poll-key {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: 2px 7px;
+      border-radius: var(--rounded);
+      flex-shrink: 0;
+    }
+
+    .poll-feedback {
+      font-size: 0.95rem;
+      padding: var(--space-sm) var(--space-md);
+      border-left: 4px solid var(--primary);
+      background: var(--surface-container);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+
+    .poll-feedback.ok {
+      border-left-color: var(--positive);
+      background: var(--positive-bg);
+    }
+
+    .poll-feedback.err {
+      border-left-color: var(--error);
+      background: var(--error-bg);
+    }
+
+    /* Collapsible details */
+    details.riso-details {
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+    }
+
+    details.riso-details summary {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      color: var(--primary);
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    details.riso-details[open] summary {
+      margin-bottom: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    /* Checklist */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-sm);
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--primary);
+      margin-top: 2px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* SVG interactive highlights */
+    .svg-node {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .svg-node:hover { opacity: 0.85; }
+
+    /* Overprint charts */
+    .overprint-mark {
+      mix-blend-mode: multiply;
+    }
+
+    /* Lists */
+    ul.clean-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Footer */
+    .doc-footer {
+      border-top: 2px solid var(--outline);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-2xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 780px) {
+      .split-layout,
+      .split-layout-reverse {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .ink-block, .poll-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div>
+        <span class="stamp">Class 7 Science Revision Guide • Toppers Toli Marathon</span>
+        <h1 class="misregister display-title">Living Systems, Forests &amp; Physical Forces</h1>
+        <p class="lede">
+          A complete visual synthesis of the Class 7 Science Marathon led by Ankita Rathore (Biology) and Pooja Ma’am (Physics) — pairing anatomical and optical simulators with the exact conceptual traps and exam polls tested in Term 2.
+        </p>
+      </div>
+
+      <nav class="jump-nav" aria-label="Chapter sections">
+        <a class="jump-pill" href="#sec-transport">1. Transport &amp; Excretion</a>
+        <a class="jump-pill" href="#sec-reproduction">2. Plant Reproduction</a>
+        <a class="jump-pill" href="#sec-forests">3. Forests &amp; Cycles</a>
+        <a class="jump-pill" href="#sec-light">4. Light &amp; Optics</a>
+        <a class="jump-pill" href="#sec-heat">5. Heat &amp; Breezes</a>
+        <a class="jump-pill" href="#sec-electric">6. Electric Circuits</a>
+        <a class="jump-pill" href="#sec-mastery">Mastery Tracker</a>
+      </nav>
+    </header>
+
+    <!-- KEY FIGURES STRIP -->
+    <section aria-label="Revision overview metrics">
+      <div class="kpi-grid">
+        <div class="ink-block kpi-tile">
+          <span class="kpi-label">Chapters Synthesized</span>
+          <span class="kpi-value">6</span>
+          <span class="kpi-note">3 Biology + 3 Physics units</span>
+        </div>
+        <div class="ink-block alt-yellow kpi-tile">
+          <span class="kpi-label">Interactive Simulators</span>
+          <span class="kpi-value">5</span>
+          <span class="kpi-note">Heart, Flower, Forest, Optics, Circuit</span>
+        </div>
+        <div class="ink-block kpi-tile">
+          <span class="kpi-label">Marathon Check Score</span>
+          <span class="kpi-value" id="kpi-quiz-score">0 / 15</span>
+          <span class="kpi-note" id="kpi-quiz-note">Answer inline polls below</span>
+        </div>
+        <div class="ink-block alt-yellow kpi-tile">
+          <span class="kpi-label">Chapters Mastered</span>
+          <span class="kpi-value" id="kpi-mastery-count">0 / 6</span>
+          <span class="kpi-note" id="kpi-mastery-note">Saved automatically</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: TRANSPORTATION IN ANIMALS AND PLANTS -->
+    <section id="sec-transport" class="chapter-section reveal">
+      <div class="chapter-header">
+        <span class="kicker">Biology 01 • Transportation in Animals &amp; Plants</span>
+        <h2 class="misregister section-title">Four Blood Components, Four Heart Chambers &amp; Plant Pipes</h2>
+        <p>
+          Every cell in an animal or plant depends on continuous transport. In humans, the <span class="highlight-flood">circulatory system</span> combines blood, three vessel types, and a four-chambered pump; in plants, separate vascular tissues carry water upward and sugars everywhere.
+        </p>
+      </div>
+
+      <!-- 4 Blood Components -->
+      <div class="card-grid">
+        <article class="ink-block">
+          <span class="stamp">Component 01</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Plasma</h3>
+          <p>The watery, liquid matrix of blood in which all blood cells and platelets remain suspended for transport throughout the body.</p>
+        </article>
+        <article class="ink-block">
+          <span class="stamp">Component 02</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Red Blood Cells (RBC)</h3>
+          <p>Contain the red pigment <strong>hemoglobin</strong>, which binds oxygen in the lungs and delivers it to every tissue.</p>
+        </article>
+        <article class="ink-block">
+          <span class="stamp">Component 03</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">White Blood Cells (WBC)</h3>
+          <p>The body’s cellular defense force — they actively fight and destroy invading germs and pathogens.</p>
+        </article>
+        <article class="ink-block">
+          <span class="stamp">Component 04</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Platelets</h3>
+          <p>Trigger blood <strong>clotting</strong> at injury sites, weaving a mesh-like net across torn vessels to halt fatal blood loss.</p>
+        </article>
+      </div>
+
+      <!-- Interactive Double Circulation Explorer -->
+      <div class="ink-block alt-yellow lab-panel">
+        <div class="split-layout">
+          <div>
+            <span class="stamp">Interactive Simulator • Double Circulation</span>
+            <h3 class="subhead" style="margin-top: var(--space-sm);">Trace Blood Through All Four Heart Chambers</h3>
+            <p style="margin-top: var(--space-xs);">
+              Step through the eight-stage loop to see how oxygen-poor blood enters the right side, visits the lungs, and returns to the left side to be pumped through the <strong>aorta</strong> (the largest artery). Notice the two famous <span class="highlight-flood">pulmonary rule-breakers</span>.
+            </p>
+            <div class="btn-row" style="margin-top: var(--space-md);">
+              <button type="button" class="btn btn-outline" onclick="stepCirculation(-1)">Previous Step</button>
+              <button type="button" class="btn btn-primary" onclick="stepCirculation(1)">Next Step</button>
+              <button type="button" class="btn btn-secondary" onclick="setCirculationStep(0)">Reset Loop</button>
+            </div>
+            <div class="readout-box" style="margin-top: var(--space-md); background: var(--surface-container-low);" id="circ-readout">
+              <span class="kicker" id="circ-step-label">Step 1 of 8 • Deoxygenated Return</span>
+              <strong class="subhead" id="circ-step-title">Superior &amp; Inferior Vena Cava</strong>
+              <p id="circ-step-desc">Collects deoxygenated (carbon-dioxide-rich) blood from the upper and lower body and delivers it into the Right Atrium.</p>
+            </div>
+          </div>
+
+          <div class="diagram-frame">
+            <svg viewBox="0 0 380 300" role="img" aria-label="Diagram of double circulation through lungs, four-chambered heart, and body capillaries">
+              <!-- Lungs box -->
+              <rect id="svg-lungs" x="120" y="12" width="140" height="46" rx="10" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2.5"/>
+              <text x="190" y="40" text-anchor="middle" font-family="Space Mono, monospace" font-size="13" font-weight="700" fill="var(--on-surface)">LUNGS (O₂ EXCHANGE)</text>
+
+              <!-- Heart outer container -->
+              <rect x="85" y="92" width="210" height="122" rx="12" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5"/>
+              <!-- Right Atrium (viewer's left) -->
+              <rect id="svg-ra" class="svg-node" onclick="setCirculationStep(1)" x="93" y="100" width="92" height="50" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="139" y="123" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" font-weight="700" fill="var(--on-surface)">RIGHT</text>
+              <text x="139" y="139" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" font-weight="700" fill="var(--on-surface)">ATRIUM</text>
+
+              <!-- Right Ventricle -->
+              <rect id="svg-rv" class="svg-node" onclick="setCirculationStep(2)" x="93" y="156" width="92" height="50" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="139" y="179" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" font-weight="700" fill="var(--on-surface)">RIGHT</text>
+              <text x="139" y="195" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" font-weight="700" fill="var(--on-surface)">VENTRICLE</text>
+
+              <!-- Left Atrium (viewer's right) -->
+              <rect id="svg-la" class="svg-node" onclick="setCirculationStep(5)" x="195" y="100" width="92" height="50" rx="6" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="241" y="123" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" font-weight="700" fill="var(--on-surface)">LEFT</text>
+              <text x="241" y="139" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" font-weight="700" fill="var(--on-surface)">ATRIUM</text>
+
+              <!-- Left Ventricle -->
+              <rect id="svg-lv" class="svg-node" onclick="setCirculationStep(6)" x="195" y="156" width="92" height="50" rx="6" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="241" y="179" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" font-weight="700" fill="var(--on-surface)">LEFT</text>
+              <text x="241" y="195" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" font-weight="700" fill="var(--on-surface)">VENTRICLE</text>
+
+              <!-- Body Organs & Capillaries -->
+              <rect id="svg-body" class="svg-node" onclick="setCirculationStep(7)" x="95" y="244" width="190" height="44" rx="10" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2.5"/>
+              <text x="190" y="271" text-anchor="middle" font-family="Space Mono, monospace" font-size="12" font-weight="700" fill="var(--on-surface)">BODY CAPILLARIES</text>
+
+              <!-- Vessels: Vena Cava -->
+              <path id="svg-vc" class="svg-node" onclick="setCirculationStep(0)" d="M 95 266 L 34 266 L 34 125 L 93 125" fill="none" stroke="var(--data-1)" stroke-width="5" stroke-linecap="round"/>
+              <text x="18" y="198" transform="rotate(-90 18 198)" text-anchor="middle" font-family="Space Mono, monospace" font-size="10" font-weight="700" fill="var(--primary)">VENA CAVA (CO₂)</text>
+
+              <!-- Pulmonary Artery -->
+              <path id="svg-pa" class="svg-node" onclick="setCirculationStep(3)" d="M 93 182 L 58 182 L 58 35 L 120 35" fill="none" stroke="var(--data-1)" stroke-width="5" stroke-linecap="round"/>
+              <text x="58" y="26" text-anchor="middle" font-family="Space Mono, monospace" font-size="10" font-weight="700" fill="var(--primary)">PULM. ARTERY</text>
+
+              <!-- Pulmonary Vein -->
+              <path id="svg-pv" class="svg-node" onclick="setCirculationStep(4)" d="M 260 35 L 322 35 L 322 125 L 287 125" fill="none" stroke="var(--data-2)" stroke-width="5" stroke-linecap="round"/>
+              <text x="322" y="26" text-anchor="middle" font-family="Space Mono, monospace" font-size="10" font-weight="700" fill="var(--tertiary)">PULM. VEIN (O₂)</text>
+
+              <!-- Aorta -->
+              <path id="svg-aorta" class="svg-node" onclick="setCirculationStep(7)" d="M 287 182 L 346 182 L 346 266 L 285 266" fill="none" stroke="var(--data-2)" stroke-width="5" stroke-linecap="round"/>
+              <text x="362" y="226" transform="rotate(90 362 226)" text-anchor="middle" font-family="Space Mono, monospace" font-size="10" font-weight="700" fill="var(--tertiary)">AORTA (O₂)</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comparison Tables: Arteries vs Veins & Xylem vs Phloem -->
+      <div class="split-layout">
+        <div class="ink-block">
+          <span class="kicker">Exam Comparison • 3–5 Marks</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">Arteries vs. Veins vs. Capillaries</h3>
+          <div class="table-wrap">
+            <table class="riso-table">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>Arteries</th>
+                  <th>Veins</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Direction</strong></td>
+                  <td>Carry blood <em>away</em> from the heart</td>
+                  <td>Carry blood <em>toward</em> the heart</td>
+                </tr>
+                <tr>
+                  <td><strong>Blood Type</strong></td>
+                  <td>Oxygenated (except Pulmonary Artery)</td>
+                  <td>Deoxygenated (except Pulmonary Vein)</td>
+                </tr>
+                <tr>
+                  <td><strong>Pressure</strong></td>
+                  <td>High blood pressure</td>
+                  <td>Low blood pressure</td>
+                </tr>
+                <tr class="row-highlight">
+                  <td><strong>Valves</strong></td>
+                  <td>Absent</td>
+                  <td>Present (prevent backflow)</td>
+                </tr>
+                <tr>
+                  <td><strong>Capillary Link</strong></td>
+                  <td>End inside organ capillaries</td>
+                  <td>Begin at organ capillaries</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="ink-block">
+          <span class="kicker">Excretion &amp; Plant Vascular Transport</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">Kidneys &amp; Xylem vs. Phloem</h3>
+          <ul class="clean-list" style="margin-bottom: var(--space-md);">
+            <li><strong>Kidneys (2 bean-shaped):</strong> Filter metabolic waste out of the blood.</li>
+            <li><strong>Ureters (tubes):</strong> Carry urine from kidneys down to the bladder.</li>
+            <li><strong>Urinary Bladder:</strong> Stores urine until release through the <strong>urethra</strong>.</li>
+          </ul>
+          <div class="table-wrap">
+            <table class="riso-table">
+              <thead>
+                <tr>
+                  <th>Tissue</th>
+                  <th>Carries</th>
+                  <th>Direction &amp; Wall</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-highlight">
+                  <td><strong>Xylem</strong></td>
+                  <td>Water &amp; minerals (roots up)</td>
+                  <td>Unidirectional; lignin walls</td>
+                </tr>
+                <tr>
+                  <td><strong>Phloem</strong></td>
+                  <td>Food &amp; some water (leaves to all)</td>
+                  <td>Bidirectional; cellulose walls</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inline Polls for Section 1 -->
+      <div class="split-layout">
+        <div class="poll-card" id="poll-1">
+          <span class="kicker">Marathon Poll 01</span>
+          <h3 class="subhead">What is the liquid/fluid component of blood called?</h3>
+          <div class="poll-options">
+            <button type="button" class="poll-option" onclick="answerPoll(1, 'A', 'B')"><span class="poll-key">A</span>Serum</button>
+            <button type="button" class="poll-option" onclick="answerPoll(1, 'B', 'B')"><span class="poll-key">B</span>Plasma</button>
+            <button type="button" class="poll-option" onclick="answerPoll(1, 'C', 'B')"><span class="poll-key">C</span>Hemoglobin</button>
+            <button type="button" class="poll-option" onclick="answerPoll(1, 'D', 'B')"><span class="poll-key">D</span>Cytoplasm</button>
+          </div>
+          <div class="poll-feedback" id="poll-fb-1" hidden></div>
+        </div>
+
+        <div class="poll-card" id="poll-2">
+          <span class="kicker">Marathon Poll 02</span>
+          <h3 class="subhead">Which is the largest artery in the human body?</h3>
+          <div class="poll-options">
+            <button type="button" class="poll-option" onclick="answerPoll(2, 'A', 'C')"><span class="poll-key">A</span>Pulmonary artery</button>
+            <button type="button" class="poll-option" onclick="answerPoll(2, 'B', 'C')"><span class="poll-key">B</span>Coronary artery</button>
+            <button type="button" class="poll-option" onclick="answerPoll(2, 'C', 'C')"><span class="poll-key">C</span>Aorta</button>
+            <button type="button" class="poll-option" onclick="answerPoll(2, 'D', 'C')"><span class="poll-key">D</span>Femoral artery</button>
+          </div>
+          <div class="poll-feedback" id="poll-fb-2" hidden></div>
+        </div>
+      </div>
+
+      <div class="poll-card" id="poll-3">
+        <span class="kicker">Marathon Poll 03</span>
+        <h3 class="subhead">The water-carrying vascular tissue in plants is:</h3>
+        <div class="poll-options">
+          <button type="button" class="poll-option" onclick="answerPoll(3, 'A', 'A')"><span class="poll-key">A</span>Xylem</button>
+          <button type="button" class="poll-option" onclick="answerPoll(3, 'B', 'A')"><span class="poll-key">B</span>Phloem</button>
+          <button type="button" class="poll-option" onclick="answerPoll(3, 'C', 'A')"><span class="poll-key">C</span>Veins</button>
+          <button type="button" class="poll-option" onclick="answerPoll(3, 'D', 'A')"><span class="poll-key">D</span>Root hairs</button>
+        </div>
+        <div class="poll-feedback" id="poll-fb-3" hidden></div>
+      </div>
+    </section>
+
+    <hr class="section-rule">
+
+    <!-- SECTION 2: REPRODUCTION IN PLANTS -->
+    <section id="sec-reproduction" class="chapter-section reveal">
+      <div class="chapter-header">
+        <span class="kicker">Biology 02 • Reproduction in Plants</span>
+        <h2 class="misregister section-title">Rapid Cloning vs. Gamete Fusion Inside the Flower</h2>
+        <p>
+          Living organisms produce offspring of their own kind either through fast single-parent <strong>asexual reproduction</strong> (cloning) or two-gamete <strong>sexual reproduction</strong> inside flowers that transforms ovaries into fruits and ovules into seeds.
+        </p>
+      </div>
+
+      <!-- Asexual vs Sexual Table + 6 Asexual Modes -->
+      <div class="split-layout">
+        <div class="ink-block">
+          <span class="kicker">Core Comparison • 3–4 Marks</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">Sexual vs. Asexual Reproduction</h3>
+          <div class="table-wrap">
+            <table class="riso-table">
+              <thead>
+                <tr>
+                  <th>Basis</th>
+                  <th>Sexual</th>
+                  <th>Asexual</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-highlight">
+                  <td><strong>Gamete Fusion</strong></td>
+                  <td>Male &amp; female gametes fuse</td>
+                  <td>No gamete fusion</td>
+                </tr>
+                <tr>
+                  <td><strong>Parents</strong></td>
+                  <td>Two (male &amp; female)</td>
+                  <td>Single parent</td>
+                </tr>
+                <tr>
+                  <td><strong>Offspring</strong></td>
+                  <td>Non-identical; genetic variation</td>
+                  <td>Identical clones; no variation</td>
+                </tr>
+                <tr>
+                  <td><strong>Speed</strong></td>
+                  <td>Slower process</td>
+                  <td>Fast, rapid multiplication</td>
+                </tr>
+                <tr>
+                  <td><strong>Examples</strong></td>
+                  <td>Flowering plants, humans, birds</td>
+                  <td>Algae, bacteria, fungi, potato</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="ink-block alt-yellow">
+          <span class="kicker">6 Asexual Modes</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">Select a Mode to Inspect the Mechanism</h3>
+          <div class="btn-row" id="asexual-btns">
+            <button type="button" class="btn btn-outline" aria-pressed="true" onclick="selectAsexual('binary', this)">Binary Fission</button>
+            <button type="button" class="btn btn-outline" aria-pressed="false" onclick="selectAsexual('multiple', this)">Multiple Fission</button>
+            <button type="button" class="btn btn-outline" aria-pressed="false" onclick="selectAsexual('budding', this)">Budding</button>
+            <button type="button" class="btn btn-outline" aria-pressed="false" onclick="selectAsexual('frag', this)">Fragmentation</button>
+            <button type="button" class="btn btn-outline" aria-pressed="false" onclick="selectAsexual('spore', this)">Spore Formation</button>
+            <button type="button" class="btn btn-outline" aria-pressed="false" onclick="selectAsexual('veg', this)">Vegetative Prop.</button>
+          </div>
+          <div class="readout-box" style="background: var(--surface-container-low); margin-top: var(--space-md);">
+            <span class="kicker" id="asex-example">Organism: Amoeba</span>
+            <strong class="subhead" id="asex-title">Binary Fission</strong>
+            <p id="asex-desc">A single parent cell splits cleanly into two identical daughter cells at a time.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Flower Anatomy & Pollination Visualizer -->
+      <div class="ink-block lab-panel">
+        <div class="split-layout-reverse">
+          <div class="diagram-frame">
+            <svg viewBox="0 0 360 300" role="img" aria-label="Cross-section diagram of a bisexual flower showing stamen, pistil, petals, and sepals">
+              <!-- Sepals -->
+              <path class="svg-node" onclick="selectFlowerPart('sepal')" d="M 110 230 Q 145 252 180 235 Q 215 252 250 230 Q 210 220 180 226 Q 150 220 110 230 Z" fill="var(--positive)" stroke="var(--outline)" stroke-width="2"/>
+              <rect x="174" y="234" width="12" height="52" fill="var(--positive)" stroke="var(--outline)" stroke-width="2"/>
+
+              <!-- Petals -->
+              <path class="svg-node" onclick="selectFlowerPart('petal')" d="M 132 222 C 60 175 68 70 132 76 C 148 110 150 175 150 222 Z" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/>
+              <path class="svg-node" onclick="selectFlowerPart('petal')" d="M 228 222 C 300 175 292 70 228 76 C 212 110 210 175 210 222 Z" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/>
+
+              <!-- Stamen Left & Right (Filaments + Anthers) -->
+              <g class="svg-node" onclick="selectFlowerPart('stamen')">
+                <line x1="145" y1="215" x2="112" y2="108" stroke="var(--outline)" stroke-width="3"/>
+                <ellipse cx="110" cy="100" rx="14" ry="8" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+                <line x1="215" y1="215" x2="248" y2="108" stroke="var(--outline)" stroke-width="3"/>
+                <ellipse cx="250" cy="100" rx="14" ry="8" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+              </g>
+
+              <!-- Pistil (Ovary + Style + Stigma) -->
+              <g class="svg-node" onclick="selectFlowerPart('pistil')">
+                <ellipse cx="180" cy="200" rx="30" ry="34" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2.5"/>
+                <rect x="171" y="96" width="18" height="74" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2.5"/>
+                <ellipse cx="180" cy="88" rx="22" ry="10" fill="var(--primary)" stroke="var(--outline)" stroke-width="2.5"/>
+                <!-- Ovules inside ovary -->
+                <circle cx="170" cy="195" r="6" fill="var(--tertiary)"/>
+                <circle cx="190" cy="195" r="6" fill="var(--tertiary)"/>
+                <circle cx="180" cy="212" r="6" fill="var(--tertiary)"/>
+              </g>
+
+              <!-- Pollination path arrow -->
+              <path id="svg-poll-arrow" d="M 115 92 Q 145 48 175 78" fill="none" stroke="var(--primary)" stroke-width="3" stroke-dasharray="5 4"/>
+              <circle cx="112" cy="95" r="3" fill="var(--tertiary)"/>
+              <circle cx="180" cy="85" r="3" fill="var(--tertiary)"/>
+
+              <!-- Labels -->
+              <text x="58" y="64" font-family="Space Mono, monospace" font-size="11" font-weight="700" fill="var(--on-surface)">ANTHER</text>
+              <text x="180" y="60" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" font-weight="700" fill="var(--primary)">STIGMA</text>
+              <text x="275" y="138" font-family="Space Mono, monospace" font-size="11" font-weight="700" fill="var(--on-surface)">PETAL</text>
+              <text x="260" y="242" font-family="Space Mono, monospace" font-size="11" font-weight="700" fill="var(--positive)">SEPAL</text>
+              <text x="180" y="274" text-anchor="middle" font-family="Space Mono, monospace" font-size="10" font-weight="700" fill="var(--on-surface-variant)">CLICK PARTS TO INSPECT</text>
+            </svg>
+          </div>
+
+          <div class="lab-panel">
+            <div>
+              <span class="stamp">Interactive Lab • Flower &amp; Pollination</span>
+              <h3 class="subhead" style="margin-top: var(--space-sm);">Inspect Reproductive Parts &amp; Pollination Paths</h3>
+              <div class="btn-row" style="margin-top: var(--space-sm);">
+                <button type="button" class="btn btn-outline" onclick="selectFlowerPart('stamen')">Stamen (Male)</button>
+                <button type="button" class="btn btn-outline" onclick="selectFlowerPart('pistil')">Pistil (Female)</button>
+                <button type="button" class="btn btn-outline" onclick="selectFlowerPart('petal')">Petals</button>
+                <button type="button" class="btn btn-outline" onclick="selectFlowerPart('sepal')">Sepals</button>
+              </div>
+            </div>
+
+            <div class="readout-box" id="flower-readout">
+              <span class="kicker" id="flower-part-tag">Female Reproductive Part</span>
+              <strong class="subhead" id="flower-part-title">Pistil (Stigma, Style &amp; Ovary)</strong>
+              <p id="flower-part-desc">Sticky <strong>stigma</strong> catches pollen grains; the <strong>style</strong> leads down to the swollen <strong>ovary</strong>, which houses <strong>ovules</strong> (female gametes).</p>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary" aria-pressed="true" id="btn-self-poll" onclick="setPollinationMode('self')">Self-Pollination</button>
+              <button type="button" class="btn btn-secondary" aria-pressed="false" id="btn-cross-poll" onclick="setPollinationMode('cross')">Cross-Pollination</button>
+            </div>
+            <p id="pollination-mode-text" style="font-size: 0.95rem;">
+              <strong>Exam Trap Check:</strong> Self-pollination happens within the <em>same flower</em> OR between two flowers on the <em>same plant</em>. Fertilization fuses pollen + ovule into a <strong>zygote</strong> (embryo); the ovary ripens into a <strong>fruit</strong>, and ovules become <strong>seeds</strong> wrapped in a protective seed coat.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Seed Dispersal 4 Cards -->
+      <div class="card-grid">
+        <article class="ink-block">
+          <span class="stamp">Dispersal 01 • Wind</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Winged &amp; Hairy Seeds</h3>
+          <p><strong>Drumstick and maple</strong> possess winged seeds that glide long distances on wind; dandelion seeds use fine hairs.</p>
+        </article>
+        <article class="ink-block">
+          <span class="stamp">Dispersal 02 • Water</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Floating Husks</h3>
+          <p><strong>Coconuts</strong> travel via coastal water currents, explaining why coconut palms line shorelines.</p>
+        </article>
+        <article class="ink-block">
+          <span class="stamp">Dispersal 03 • Animals</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Eaten &amp; Carried</h3>
+          <p>Animals swallow fleshy fruits and excrete intact seeds far from the parent plant, or carry spiny seeds on fur.</p>
+        </article>
+        <article class="ink-block">
+          <span class="stamp">Dispersal 04 • Explosion</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Sudden Pod Burst</h3>
+          <p>Mature seed pods burst open forcefully, flinging seeds outward onto fresh patches of soil.</p>
+        </article>
+      </div>
+
+      <!-- Inline Polls for Section 2 -->
+      <div class="split-layout">
+        <div class="poll-card" id="poll-4">
+          <span class="kicker">Marathon Poll 04</span>
+          <h3 class="subhead">In plants, asexual reproduction occurs through:</h3>
+          <div class="poll-options">
+            <button type="button" class="poll-option" onclick="answerPoll(4, 'A', 'C')"><span class="poll-key">A</span>Seed formation</button>
+            <button type="button" class="poll-option" onclick="answerPoll(4, 'B', 'C')"><span class="poll-key">B</span>Spore formation</button>
+            <button type="button" class="poll-option" onclick="answerPoll(4, 'C', 'C')"><span class="poll-key">C</span>Vegetative propagation</button>
+            <button type="button" class="poll-option" onclick="answerPoll(4, 'D', 'C')"><span class="poll-key">D</span>All of the above</button>
+          </div>
+          <div class="poll-feedback" id="poll-fb-4" hidden></div>
+        </div>
+
+        <div class="poll-card" id="poll-5">
+          <span class="kicker">Marathon Poll 05</span>
+          <h3 class="subhead">Which of the following is NOT an agent/method of pollination?</h3>
+          <div class="poll-options">
+            <button type="button" class="poll-option" onclick="answerPoll(5, 'A', 'D')"><span class="poll-key">A</span>Insects</button>
+            <button type="button" class="poll-option" onclick="answerPoll(5, 'B', 'D')"><span class="poll-key">B</span>Wind</button>
+            <button type="button" class="poll-option" onclick="answerPoll(5, 'C', 'D')"><span class="poll-key">C</span>Water</button>
+            <button type="button" class="poll-option" onclick="answerPoll(5, 'D', 'D')"><span class="poll-key">D</span>Soil</button>
+          </div>
+          <div class="poll-feedback" id="poll-fb-5" hidden></div>
+        </div>
+      </div>
+
+      <div class="poll-card" id="poll-6">
+        <span class="kicker">Marathon Poll 06</span>
+        <h3 class="subhead">Seeds of drumstick and maple are carried long distances by wind because they possess:</h3>
+        <div class="poll-options">
+          <button type="button" class="poll-option" onclick="answerPoll(6, 'A', 'A')"><span class="poll-key">A</span>Winged seeds</button>
+          <button type="button" class="poll-option" onclick="answerPoll(6, 'B', 'A')"><span class="poll-key">B</span>Large, hairy seeds</button>
+          <button type="button" class="poll-option" onclick="answerPoll(6, 'C', 'A')"><span class="poll-key">C</span>Long and rigid fruit</button>
+          <button type="button" class="poll-option" onclick="answerPoll(6, 'D', 'A')"><span class="poll-key">D</span>Spiny seeds</button>
+        </div>
+        <div class="poll-feedback" id="poll-fb-6" hidden></div>
+      </div>
+    </section>
+
+    <hr class="section-rule">
+
+    <!-- SECTION 3: FORESTS: OUR LIFELINE -->
+    <section id="sec-forests" class="chapter-section reveal">
+      <div class="chapter-header">
+        <span class="kicker">Biology 03 • Forests: Our Lifeline</span>
+        <h2 class="misregister section-title">Four Forest Layers, Flood Control &amp; the Decomposer Loop</h2>
+        <p>
+          Forests act as green lungs and water regulators: maintaining the <strong>O₂–CO₂ balance</strong>, driving transpiration and rainfall, absorbing runoff to prevent floods, and cycling nutrients continuously between plants, soil, and decomposers.
+        </p>
+      </div>
+
+      <!-- Interactive Forest Layers + Nutrient Cycle -->
+      <div class="ink-block alt-yellow lab-panel">
+        <div class="split-layout">
+          <div class="diagram-frame">
+            <svg viewBox="0 0 380 300" role="img" aria-label="Cross-section of four forest layers from forest floor to emergent canopy">
+              <!-- Layer bands (overprint flat fills) -->
+              <rect class="svg-node overprint-mark" onclick="selectForestLayer('emergent')" x="16" y="16" width="348" height="62" rx="6" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>
+              <rect class="svg-node overprint-mark" onclick="selectForestLayer('canopy')" x="16" y="84" width="348" height="66" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2"/>
+              <rect class="svg-node overprint-mark" onclick="selectForestLayer('understory')" x="16" y="156" width="348" height="64" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+              <rect class="svg-node overprint-mark" onclick="selectForestLayer('floor')" x="16" y="226" width="348" height="58" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2"/>
+
+              <!-- Stylized tree silhouettes -->
+              <rect x="74" y="54" width="12" height="172" fill="var(--outline)"/>
+              <circle cx="80" cy="46" r="24" fill="var(--positive)" stroke="var(--outline)" stroke-width="2"/>
+              <rect x="176" y="114" width="12" height="112" fill="var(--outline)"/>
+              <ellipse cx="182" cy="116" rx="46" ry="24" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/>
+              <rect x="272" y="172" width="10" height="54" fill="var(--outline)"/>
+              <circle cx="277" cy="176" r="20" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/>
+
+              <!-- Labels -->
+              <text x="342" y="51" text-anchor="end" font-family="Space Mono, monospace" font-size="12" font-weight="700" fill="var(--on-surface)">1. EMERGENT LAYER</text>
+              <text x="342" y="121" text-anchor="end" font-family="Space Mono, monospace" font-size="12" font-weight="700" fill="var(--on-surface)">2. CANOPY (ROOF)</text>
+              <text x="342" y="192" text-anchor="end" font-family="Space Mono, monospace" font-size="12" font-weight="700" fill="var(--on-surface)">3. UNDERSTORY</text>
+              <text x="342" y="259" text-anchor="end" font-family="Space Mono, monospace" font-size="12" font-weight="700" fill="var(--on-surface)">4. FOREST FLOOR</text>
+            </svg>
+          </div>
+
+          <div class="lab-panel">
+            <div>
+              <span class="stamp">Interactive Stratigraphy • Forest Layers</span>
+              <h3 class="subhead" style="margin-top: var(--space-sm);">Explore Vertical Zones &amp; Nutrient Recycling</h3>
+              <div class="btn-row" style="margin-top: var(--space-sm);">
+                <button type="button" class="btn btn-outline" onclick="selectForestLayer('emergent')">Emergent</button>
+                <button type="button" class="btn btn-outline" onclick="selectForestLayer('canopy')">Canopy</button>
+                <button type="button" class="btn btn-outline" onclick="selectForestLayer('understory')">Understory</button>
+                <button type="button" class="btn btn-outline" onclick="selectForestLayer('floor')">Forest Floor</button>
+              </div>
+            </div>
+
+            <div class="readout-box" style="background: var(--surface-container-low);" id="forest-readout">
+              <span class="kicker" id="forest-layer-tag">Layer 2 • Forest Roof</span>
+              <strong class="subhead" id="forest-layer-title">Canopy Layer</strong>
+              <p id="forest-layer-desc">Forms the dense, shaded roof of the forest where most tree crowns meet, regulating sunlight and sheltering wildlife.</p>
+            </div>
+
+            <details class="riso-details">
+              <summary>Food Chains, Scavengers vs. Decomposers &amp; Conservation</summary>
+              <ul class="clean-list">
+                <li><strong>Food Chains:</strong> Grass → Deer → Lion; Algae → Small Fish → Big Fish. Plants are always the <strong>producers</strong>; animals are <strong>consumers</strong>.</li>
+                <li><strong>Scavengers vs. Decomposers:</strong> Scavengers (vulture, crow, eagle, hyena) eat dead animals. Decomposers (bacteria, fungi/saprotrophs) chemically break down dead plants and animals into humus nutrients returned to the soil for new plant growth.</li>
+                <li><strong>Cutting Deforestation:</strong> Plant trees, go paperless, choose recycled goods, and avoid palm oil (including palmolein oil in packaged snacks).</li>
+              </ul>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <!-- Polls 7 & 8 -->
+      <div class="split-layout">
+        <div class="poll-card" id="poll-7">
+          <span class="kicker">Marathon Poll 07</span>
+          <h3 class="subhead">Which of the following statements about forests is NOT correct?</h3>
+          <div class="poll-options">
+            <button type="button" class="poll-option" onclick="answerPoll(7, 'A', 'B')"><span class="poll-key">A</span>Forests protect soil from erosion</button>
+            <button type="button" class="poll-option" onclick="answerPoll(7, 'B', 'B')"><span class="poll-key">B</span>Plants &amp; animals do not depend on one another</button>
+            <button type="button" class="poll-option" onclick="answerPoll(7, 'C', 'B')"><span class="poll-key">C</span>Forests influence climate &amp; water cycle</button>
+            <button type="button" class="poll-option" onclick="answerPoll(7, 'D', 'B')"><span class="poll-key">D</span>Soil helps forests grow and regenerate</button>
+          </div>
+          <div class="poll-feedback" id="poll-fb-7" hidden></div>
+        </div>
+
+        <div class="poll-card" id="poll-8">
+          <span class="kicker">Marathon Poll 08</span>
+          <h3 class="subhead">The branchy element of a tree above its stem is known as the:</h3>
+          <div class="poll-options">
+            <button type="button" class="poll-option" onclick="answerPoll(8, 'A', 'C')"><span class="poll-key">A</span>Litter</button>
+            <button type="button" class="poll-option" onclick="answerPoll(8, 'B', 'C')"><span class="poll-key">B</span>Humus</button>
+            <button type="button" class="poll-option" onclick="answerPoll(8, 'C', 'C')"><span class="poll-key">C</span>Crown</button>
+            <button type="button" class="poll-option" onclick="answerPoll(8, 'D', 'C')"><span class="poll-key">D</span>None of these</button>
+          </div>
+          <div class="poll-feedback" id="poll-fb-8" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-rule">
+
+    <!-- SECTION 4: LIGHT -->
+    <section id="sec-light" class="chapter-section reveal">
+      <div class="chapter-header">
+        <span class="kicker">Physics 01 • Light, Reflection, Mirrors &amp; Lenses</span>
+        <h2 class="misregister section-title">Straight Rays, the VESSEL Plane Mirror &amp; Curved Optics</h2>
+        <p>
+          Light is a form of energy that travels in a straight line. Smooth polished surfaces bounce it back (<strong>reflection</strong>, where angle of incidence equals angle of reflection), while glass lenses bend it across media (<strong>refraction</strong>) and glass prisms split white sunlight into the seven-color <strong>VIBGYOR</strong> spectrum.
+        </p>
+      </div>
+
+      <!-- Interactive Optics & Plane Mirror Distance Lab -->
+      <div class="ink-block alt-yellow lab-panel">
+        <div class="split-layout">
+          <div class="lab-panel">
+            <div>
+              <span class="stamp">Interactive Simulator • Mirrors &amp; Lenses</span>
+              <h3 class="subhead" style="margin-top: var(--space-sm);">Compare Image Rules &amp; Plane Mirror Distance</h3>
+              <div class="btn-row" style="margin-top: var(--space-sm);" id="optics-btns">
+                <button type="button" class="btn btn-outline" aria-pressed="true" onclick="selectOptic('plane', this)">Plane Mirror (VESSEL)</button>
+                <button type="button" class="btn btn-outline" aria-pressed="false" onclick="selectOptic('concave_m', this)">Concave Mirror</button>
+                <button type="button" class="btn btn-outline" aria-pressed="false" onclick="selectOptic('convex_m', this)">Convex Mirror (EVS)</button>
+                <button type="button" class="btn btn-outline" aria-pressed="false" onclick="selectOptic('convex_l', this)">Convex Lens</button>
+                <button type="button" class="btn btn-outline" aria-pressed="false" onclick="selectOptic('concave_l', this)">Concave Lens (EVS)</button>
+              </div>
+            </div>
+
+            <div class="readout-box" style="background: var(--surface-container-low);">
+              <span class="kicker" id="optic-tag">Mnemonic: VESSEL</span>
+              <strong class="subhead" id="optic-title">Plane Mirror</strong>
+              <p id="optic-desc"><strong>V</strong>irtual (cannot be caught on a screen), <strong>E</strong>rect (upright), <strong>S</strong>ame size as the object, <strong>S</strong>ame distance behind the mirror, and <strong>L</strong>aterally inverted (left-to-right swap).</p>
+              <p id="optic-uses" style="font-size: 0.92rem; color: var(--on-surface-variant);"><strong>Key Applications:</strong> Household dressing mirrors, periscopes.</p>
+            </div>
+
+            <div class="control-group" id="plane-distance-box">
+              <label class="control-label" for="mirror-dist-slider">Plane Mirror Distance Trap Solver — Your Distance From Mirror (meters)</label>
+              <input type="range" id="mirror-dist-slider" min="1" max="10" step="0.5" value="2" oninput="updateMirrorDistance(this.value)">
+              <div class="readout-box" style="background: var(--surface-container-low); flex-direction: row; justify-content: space-between; flex-wrap: wrap; gap: var(--space-sm);">
+                <span>You → Mirror: <strong id="dist-obj-mirror">2.0 m</strong></span>
+                <span>Mirror → Image: <strong id="dist-mirror-img">2.0 m</strong></span>
+                <span class="highlight-flood">You → Your Image: <strong id="dist-total">4.0 m</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="diagram-frame">
+            <svg viewBox="0 0 360 280" role="img" aria-label="Optical diagram illustrating selected mirror or lens behavior">
+              <!-- Axis -->
+              <line x1="20" y1="140" x2="340" y2="140" stroke="var(--outline-variant)" stroke-width="2" stroke-dasharray="6 4"/>
+              <!-- Optical element (updated dynamically via JS attributes) -->
+              <path id="optic-shape" d="M 180 40 L 180 240" fill="none" stroke="var(--outline)" stroke-width="5"/>
+              <path id="optic-back" d="M 184 40 L 184 240" fill="none" stroke="var(--secondary)" stroke-width="3" stroke-dasharray="4 4"/>
+              <!-- Rays -->
+              <path id="optic-rays" d="M 60 80 L 180 80 L 60 80 M 60 80 L 180 140 L 60 200" fill="none" stroke="var(--primary)" stroke-width="3"/>
+              <path id="optic-virtual-rays" d="M 180 80 L 300 80 M 180 140 L 300 80" fill="none" stroke="var(--tertiary)" stroke-width="2.5" stroke-dasharray="5 4"/>
+              <!-- Object & Image arrows -->
+              <line id="optic-obj-arrow" x1="80" y1="140" x2="80" y2="75" stroke="var(--on-surface)" stroke-width="4"/>
+              <polygon id="optic-obj-tip" points="80,68 74,80 86,80" fill="var(--on-surface)"/>
+              <line id="optic-img-arrow" x1="280" y1="140" x2="280" y2="75" stroke="var(--tertiary)" stroke-width="4"/>
+              <polygon id="optic-img-tip" points="280,68 274,80 286,80" fill="var(--tertiary)"/>
+              <text x="180" y="266" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" font-weight="700" fill="var(--on-surface)" id="optic-svg-caption">PLANE MIRROR: EQUAL DISTANCE &amp; SIZE</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mirror vs Lens Summary Table -->
+      <div class="ink-block">
+        <span class="kicker">Quick Exam Matrix • Zero Confusion</span>
+        <h3 class="subhead" style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">All-Rounders vs. Always "EVS" (Erect, Virtual, Smaller)</h3>
+        <div class="table-wrap">
+          <table class="riso-table">
+            <thead>
+              <tr>
+                <th>Optical Element</th>
+                <th>Behavior / Shape</th>
+                <th>Images Formed</th>
+                <th>Real-World Uses</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-highlight">
+                <td><strong>Concave Mirror</strong></td>
+                <td>Reflects inward (cave)</td>
+                <td>All types (Real &amp; Inverted; or Virtual, Erect &amp; Magnified)</td>
+                <td>Vehicle headlights (parallel beam), torches, solar cookers, dentist &amp; shaving mirrors</td>
+              </tr>
+              <tr>
+                <td><strong>Convex Mirror</strong></td>
+                <td>Reflects outward</td>
+                <td>Always <strong>EVS</strong> (Erect, Virtual, Smaller)</td>
+                <td>Rear-view &amp; side-view mirrors, parking &amp; ATM safety mirrors (wide field of view)</td>
+              </tr>
+              <tr class="row-highlight">
+                <td><strong>Convex Lens</strong></td>
+                <td>Thicker middle (Converging)</td>
+                <td>All types (Real &amp; Inverted; or Virtual, Erect &amp; Magnified)</td>
+                <td>Magnifying glasses, binoculars, cameras</td>
+              </tr>
+              <tr>
+                <td><strong>Concave Lens</strong></td>
+                <td>Thinner middle (Diverging)</td>
+                <td>Always <strong>EVS</strong> (Erect, Virtual, Smaller)</td>
+                <td>Peepholes, eyeglasses for short-sightedness</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Polls 9, 10, 11, 12 -->
+      <div class="split-layout">
+        <div class="poll-card" id="poll-9">
+          <span class="kicker">Marathon Poll 09</span>
+          <h3 class="subhead">Which material creates a faint, blurred shadow when placed in front of a light source?</h3>
+          <div class="poll-options">
+            <button type="button" class="poll-option" onclick="answerPoll(9, 'A', 'B')"><span class="poll-key">A</span>Clear glass</button>
+            <button type="button" class="poll-option" onclick="answerPoll(9, 'B', 'B')"><span class="poll-key">B</span>Frosted glass (translucent)</button>
+            <button type="button" class="poll-option" onclick="answerPoll(9, 'C', 'B')"><span class="poll-key">C</span>Thick wood</button>
+            <button type="button" class="poll-option" onclick="answerPoll(9, 'D', 'B')"><span class="poll-key">D</span>Metal sheet</button>
+          </div>
+          <div class="poll-feedback" id="poll-fb-9" hidden></div>
+        </div>
+
+        <div class="poll-card" id="poll-10">
+          <span class="kicker">Marathon Poll 10</span>
+          <h3 class="subhead">If you stand 2 meters away from a plane mirror, how far is your image from YOU?</h3>
+          <div class="poll-options">
+            <button type="button" class="poll-option" onclick="answerPoll(10, 'A', 'C')"><span class="poll-key">A</span>1 meter</button>
+            <button type="button" class="poll-option" onclick="answerPoll(10, 'B', 'C')"><span class="poll-key">B</span>2 meters</button>
+            <button type="button" class="poll-option" onclick="answerPoll(10, 'C', 'C')"><span class="poll-key">C</span>4 meters</button>
+            <button type="button" class="poll-option" onclick="answerPoll(10, 'D', 'C')"><span class="poll-key">D</span>6 meters</button>
+          </div>
+          <div class="poll-feedback" id="poll-fb-10" hidden></div>
+        </div>
+      </div>
+
+      <div class="split-layout">
+        <div class="poll-card" id="poll-11">
+          <span class="kicker">Marathon Poll 11</span>
+          <h3 class="subhead">A monkey lifts its left hand and sees its image lift its right hand. Which phenomenon is this?</h3>
+          <div class="poll-options">
+            <button type="button" class="poll-option" onclick="answerPoll(11, 'A', 'B')"><span class="poll-key">A</span>Refraction</button>
+            <button type="button" class="poll-option" onclick="answerPoll(11, 'B', 'B')"><span class="poll-key">B</span>Lateral inversion</button>
+            <button type="button" class="poll-option" onclick="answerPoll(11, 'C', 'B')"><span class="poll-key">C</span>Dispersion</button>
+            <button type="button" class="poll-option" onclick="answerPoll(11, 'D', 'B')"><span class="poll-key">D</span>Real inversion</button>
+          </div>
+          <div class="poll-feedback" id="poll-fb-11" hidden></div>
+        </div>
+
+        <div class="poll-card" id="poll-12">
+          <span class="kicker">Marathon Poll 12</span>
+          <h3 class="subhead">Why are concave mirrors used inside vehicle headlights?</h3>
+          <div class="poll-options">
+            <button type="button" class="poll-option" onclick="answerPoll(12, 'A', 'B')"><span class="poll-key">A</span>They give a wider road view</button>
+            <button type="button" class="poll-option" onclick="answerPoll(12, 'B', 'B')"><span class="poll-key">B</span>They focus light into a parallel beam</button>
+            <button type="button" class="poll-option" onclick="answerPoll(12, 'C', 'B')"><span class="poll-key">C</span>They absorb extra light</button>
+            <button type="button" class="poll-option" onclick="answerPoll(12, 'D', 'B')"><span class="poll-key">D</span>They scatter light in all directions</button>
+          </div>
+          <div class="poll-feedback" id="poll-fb-12" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-rule">
+
+    <!-- SECTION 5: HEAT -->
+    <section id="sec-heat" class="chapter-section reveal">
+      <div class="chapter-header">
+        <span class="kicker">Physics 02 • Heat, Thermometers &amp; Breezes</span>
+        <h2 class="misregister section-title">Hotter to Colder via Solids, Fluid Currents &amp; Radiation</h2>
+        <p>
+          <strong>Temperature</strong> is the degree of hotness or coldness of an object, measured reliably with thermometers rather than touch. Heat always flows from a hotter object to a colder one through three distinct physical pathways.
+        </p>
+      </div>
+
+      <!-- 4 Thermometers + 3 Heat Modes -->
+      <div class="card-grid">
+        <article class="ink-block">
+          <span class="stamp">35°C – 42°C</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Clinical Glass Thermometer</h3>
+          <p>Measures human body temperature using a mercury bulb and a narrow <strong>kink</strong> that stops the mercury level from dropping before reading.</p>
+        </article>
+        <article class="ink-block">
+          <span class="stamp">Mercury-Free</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Digital Thermometer</h3>
+          <p>Safer modern clinical thermometer containing no toxic mercury, giving fast, clear digital readouts.</p>
+        </article>
+        <article class="ink-block">
+          <span class="stamp">-10°C – 110°C</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Laboratory Thermometer</h3>
+          <p>Measures liquids and lab solutions across a wide range; has <strong>no kink</strong> and is not used for human body temperature.</p>
+        </article>
+        <article class="ink-block">
+          <span class="stamp">Weather</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Maximum–Minimum Thermometer</h3>
+          <p>Records the highest and lowest daily temperatures of a place for weather reports.</p>
+        </article>
+      </div>
+
+      <!-- Interactive Sea Breeze vs Land Breeze Simulator -->
+      <div class="ink-block alt-yellow lab-panel">
+        <div class="split-layout">
+          <div class="lab-panel">
+            <div>
+              <span class="stamp">Interactive Convection Lab • Coastal Winds</span>
+              <h3 class="subhead" style="margin-top: var(--space-sm);">Toggle Day vs. Night to Reverse the Breeze</h3>
+              <div class="btn-row" style="margin-top: var(--space-sm);">
+                <button type="button" class="btn btn-secondary" aria-pressed="true" id="btn-sea-breeze" onclick="setBreeze('day')">Daytime (Sea Breeze)</button>
+                <button type="button" class="btn btn-secondary" aria-pressed="false" id="btn-land-breeze" onclick="setBreeze('night')">Nighttime (Land Breeze)</button>
+              </div>
+            </div>
+
+            <div class="readout-box" style="background: var(--surface-container-low);">
+              <span class="kicker" id="breeze-tag">Daytime Convection Cycle</span>
+              <strong class="subhead" id="breeze-title">Sea Breeze: Cool Air Blows From Sea → Land</strong>
+              <p id="breeze-desc">Under the daytime sun, land heats faster than sea water. Warm air above the hot land rises, and cooler air from over the sea rushes inward to fill its place.</p>
+            </div>
+
+            <div class="readout-box" style="background: var(--surface-container-low);">
+              <span class="kicker">Three Transfer Pathways</span>
+              <ul class="clean-list">
+                <li><strong>Conduction (Solids):</strong> Transfers heat from hotter to colder end (metals = good conductors; wood, plastic, glass = insulators).</li>
+                <li><strong>Convection (Liquids &amp; Gases):</strong> Fluid currents carry heat as warm fluid rises and cooler fluid sinks.</li>
+                <li><strong>Radiation (No Medium):</strong> Transfers heat across empty space (Sun warming Earth, hot utensil cooling).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="diagram-frame">
+            <svg viewBox="0 0 380 280" role="img" aria-label="Coastal convection cycle showing warm air rising and cool breeze flowing between sea and land">
+              <!-- Sky -->
+              <rect id="breeze-sky" x="10" y="10" width="360" height="190" rx="8" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>
+              <!-- Sun or Moon -->
+              <circle id="breeze-orb" cx="76" cy="54" r="24" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5"/>
+              <text id="breeze-orb-label" x="76" y="58" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" font-weight="700" fill="var(--on-surface)">SUN</text>
+
+              <!-- Land and Sea -->
+              <rect x="10" y="200" width="180" height="66" rx="4" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2.5"/>
+              <text x="100" y="236" text-anchor="middle" font-family="Space Mono, monospace" font-size="12" font-weight="700" fill="var(--on-surface)" id="breeze-land-lbl">HOT LAND</text>
+
+              <rect x="190" y="200" width="180" height="66" rx="4" fill="var(--primary)" stroke="var(--outline)" stroke-width="2.5"/>
+              <text x="280" y="236" text-anchor="middle" font-family="Space Mono, monospace" font-size="12" font-weight="700" fill="var(--on-primary)" id="breeze-sea-lbl">COOLER SEA</text>
+
+              <!-- Convection loop arrows -->
+              <path id="breeze-rise" d="M 100 190 L 100 100" fill="none" stroke="var(--tertiary)" stroke-width="4"/>
+              <polygon id="breeze-rise-tip" points="100,90 93,104 107,104" fill="var(--tertiary)"/>
+              <text id="breeze-rise-txt" x="100" y="82" text-anchor="middle" font-family="Space Mono, monospace" font-size="10" font-weight="700" fill="var(--tertiary)">WARM AIR RISES</text>
+
+              <path id="breeze-flow" d="M 270 165 L 130 165" fill="none" stroke="var(--primary)" stroke-width="5"/>
+              <polygon id="breeze-flow-tip" points="120,165 134,158 134,172" fill="var(--primary)"/>
+              <text id="breeze-flow-txt" x="200" y="152" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" font-weight="700" fill="var(--primary)">COOL SEA BREEZE →</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Polls 13 & 14 -->
+      <div class="split-layout">
+        <div class="poll-card" id="poll-13">
+          <span class="kicker">Marathon Poll 13</span>
+          <h3 class="subhead">Which device measures the daily temperature of a place for weather reports?</h3>
+          <div class="poll-options">
+            <button type="button" class="poll-option" onclick="answerPoll(13, 'A', 'D')"><span class="poll-key">A</span>Liquid-in-glass clinical</button>
+            <button type="button" class="poll-option" onclick="answerPoll(13, 'B', 'D')"><span class="poll-key">B</span>Digital clinical</button>
+            <button type="button" class="poll-option" onclick="answerPoll(13, 'C', 'D')"><span class="poll-key">C</span>Laboratory thermometer</button>
+            <button type="button" class="poll-option" onclick="answerPoll(13, 'D', 'D')"><span class="poll-key">D</span>Max–Min thermometer</button>
+          </div>
+          <div class="poll-feedback" id="poll-fb-13" hidden></div>
+        </div>
+
+        <div class="poll-card" id="poll-14">
+          <span class="kicker">Marathon Poll 14</span>
+          <h3 class="subhead">When air moves from the land toward the sea, it is called:</h3>
+          <div class="poll-options">
+            <button type="button" class="poll-option" onclick="answerPoll(14, 'A', 'D')"><span class="poll-key">A</span>Sea breeze</button>
+            <button type="button" class="poll-option" onclick="answerPoll(14, 'B', 'D')"><span class="poll-key">B</span>Mountain breeze</button>
+            <button type="button" class="poll-option" onclick="answerPoll(14, 'C', 'D')"><span class="poll-key">C</span>Radiation drift</button>
+            <button type="button" class="poll-option" onclick="answerPoll(14, 'D', 'D')"><span class="poll-key">D</span>Land breeze</button>
+          </div>
+          <div class="poll-feedback" id="poll-fb-14" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-rule">
+
+    <!-- SECTION 6: ELECTRIC CURRENT AND ITS EFFECTS -->
+    <section id="sec-electric" class="chapter-section reveal">
+      <div class="chapter-header">
+        <span class="kicker">Physics 03 • Electric Current &amp; Its Effects</span>
+        <h2 class="misregister section-title">Closed Circuits, Standard Symbols &amp; Heating Coils</h2>
+        <p>
+          An <strong>electric current</strong> is the flow of electrons across a conductor. A continuous conducting path connecting a cell’s positive and negative terminals through wires, a switch, and a bulb forms an <strong>electric circuit</strong> — and when current flows through resistive conductors, electrical energy converts into heat.
+        </p>
+      </div>
+
+      <!-- Interactive Circuit Lab -->
+      <div class="ink-block alt-yellow lab-panel">
+        <div class="split-layout">
+          <div class="lab-panel">
+            <div>
+              <span class="stamp">Interactive Workbench • Circuit Diagram</span>
+              <h3 class="subhead" style="margin-top: var(--space-sm);">Flip the Switch, Swap Materials &amp; Build a Battery</h3>
+              <div class="btn-row" style="margin-top: var(--space-sm);">
+                <button type="button" class="btn btn-primary" id="btn-switch" onclick="toggleCircuitSwitch()">Switch: ON (Closed)</button>
+                <button type="button" class="btn btn-secondary" id="btn-battery" onclick="toggleBatteryCells()">Power: 1 Cell</button>
+                <button type="button" class="btn btn-outline" id="btn-conductor" onclick="toggleConductorType()">Wire: Copper (Conductor)</button>
+              </div>
+            </div>
+
+            <div class="readout-box" style="background: var(--surface-container-low);">
+              <span class="kicker" id="circ-status-tag">Circuit State: Complete / Closed</span>
+              <strong class="subhead" id="circ-status-title">Bulb Glows — Current Flowing</strong>
+              <p id="circ-status-desc">With the switch closed and a copper conductor in place, electrons flow from the negative to positive loop, lighting the bulb and gently warming the filament via the <strong>heating effect</strong>.</p>
+            </div>
+
+            <div class="readout-box" style="background: var(--surface-container-low);">
+              <span class="kicker">Exam Symbol Rules</span>
+              <ul class="clean-list">
+                <li><strong>Battery Rule:</strong> Two or more cells connected so the <strong>+ terminal</strong> of one meets the <strong>− terminal</strong> of the next.</li>
+                <li><strong>Switch (Control Device):</strong> ON = Closed / Complete circuit (bulb symbol gets glow spikes); OFF = Open / Incomplete circuit (no spikes).</li>
+                <li><strong>Heating Effect Devices:</strong> Room heaters, water geysers, and electric irons harness electrical energy converted to heat.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="diagram-frame">
+            <svg viewBox="0 0 360 270" role="img" aria-label="Standard electric circuit schematic with cell or battery, switch, connecting wire, and glowing or unlit bulb">
+              <!-- Circuit loop -->
+              <path d="M 60 65 L 60 215 L 300 215 L 300 65 L 220 65" fill="none" stroke="var(--outline)" stroke-width="3.5" id="svg-wire-main"/>
+              <line x1="60" y1="65" x2="140" y2="65" stroke="var(--outline)" stroke-width="3.5" id="svg-wire-left"/>
+
+              <!-- Cell / Battery (left edge) -->
+              <rect x="44" y="112" width="32" height="52" fill="var(--surface-container-low)"/>
+              <!-- Cell 1 -->
+              <line x1="42" y1="122" x2="78" y2="122" stroke="var(--outline)" stroke-width="4"/>
+              <line x1="50" y1="132" x2="70" y2="132" stroke="var(--outline)" stroke-width="6"/>
+              <text x="30" y="122" font-family="Space Mono, monospace" font-size="13" font-weight="700" fill="var(--tertiary)">+</text>
+              <text x="30" y="140" font-family="Space Mono, monospace" font-size="13" font-weight="700" fill="var(--primary)">−</text>
+              <!-- Optional Cell 2 -->
+              <g id="svg-cell-2" hidden>
+                <line x1="42" y1="146" x2="78" y2="146" stroke="var(--outline)" stroke-width="4"/>
+                <line x1="50" y1="156" x2="70" y2="156" stroke="var(--outline)" stroke-width="6"/>
+              </g>
+              <text id="svg-power-lbl" x="92" y="142" font-family="Space Mono, monospace" font-size="11" font-weight="700" fill="var(--on-surface)">CELL</text>
+
+              <!-- Switch (top) -->
+              <circle cx="140" cy="65" r="5" fill="var(--outline)"/>
+              <circle cx="220" cy="65" r="5" fill="var(--outline)"/>
+              <line id="svg-switch-arm" x1="140" y1="65" x2="220" y2="65" stroke="var(--primary)" stroke-width="4"/>
+              <text id="svg-switch-lbl" x="180" y="40" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" font-weight="700" fill="var(--primary)">SWITCH ON (CLOSED)</text>
+
+              <!-- Bulb (right edge) -->
+              <circle id="svg-bulb-circle" cx="300" cy="140" r="24" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3"/>
+              <path d="M 290 146 Q 300 124 310 146" fill="none" stroke="var(--outline)" stroke-width="2.5"/>
+              <!-- Glow spikes -->
+              <g id="svg-bulb-spikes" stroke="var(--tertiary)" stroke-width="3" stroke-linecap="round">
+                <line x1="300" y1="102" x2="300" y2="110"/>
+                <line x1="330" y1="112" x2="322" y2="119"/>
+                <line x1="336" y1="140" x2="328" y2="140"/>
+                <line x1="264" y1="140" x2="272" y2="140"/>
+                <line x1="270" y1="112" x2="278" y2="119"/>
+              </g>
+              <text id="svg-bulb-lbl" x="300" y="186" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" font-weight="700" fill="var(--on-surface)">BULB GLOWING</text>
+
+              <!-- Conductor sample tag (bottom) -->
+              <rect x="120" y="202" width="120" height="26" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+              <text id="svg-wire-lbl" x="180" y="219" text-anchor="middle" font-family="Space Mono, monospace" font-size="10" font-weight="700" fill="var(--on-surface)">COPPER WIRE</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Poll 15 -->
+      <div class="poll-card" id="poll-15">
+        <span class="kicker">Marathon Poll 15</span>
+        <h3 class="subhead">Which of the following materials is a good conductor of electricity?</h3>
+        <div class="poll-options">
+          <button type="button" class="poll-option" onclick="answerPoll(15, 'A', 'C')"><span class="poll-key">A</span>Rubber</button>
+          <button type="button" class="poll-option" onclick="answerPoll(15, 'B', 'C')"><span class="poll-key">B</span>Dry wood</button>
+          <button type="button" class="poll-option" onclick="answerPoll(15, 'C', 'C')"><span class="poll-key">C</span>Copper</button>
+          <button type="button" class="poll-option" onclick="answerPoll(15, 'D', 'C')"><span class="poll-key">D</span>Glass</button>
+        </div>
+        <div class="poll-feedback" id="poll-fb-15" hidden></div>
+      </div>
+    </section>
+
+    <hr class="section-rule">
+
+    <!-- MASTERY TRACKER -->
+    <section id="sec-mastery" class="chapter-section reveal">
+      <div class="chapter-header">
+        <span class="kicker">Revision Checklist &amp; Progress</span>
+        <h2 class="misregister section-title">Track Your Class 7 Exam Readiness</h2>
+        <p>Check off each chapter once you have walked through its interactive simulator and solved its marathon polls. Your checklist and poll score persist across reloads.</p>
+      </div>
+
+      <div class="checklist-grid">
+        <label class="check-item">
+          <input type="checkbox" id="chk-transport" onchange="toggleChapterCheck('transport', this.checked)">
+          <span><strong>Transportation in Animals &amp; Plants</strong><br><small>Blood components, double circulation, kidneys, xylem &amp; phloem</small></span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" id="chk-reproduction" onchange="toggleChapterCheck('reproduction', this.checked)">
+          <span><strong>Reproduction in Plants</strong><br><small>Asexual modes, flower anatomy, pollination, seed dispersal</small></span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" id="chk-forests" onchange="toggleChapterCheck('forests', this.checked)">
+          <span><strong>Forests: Our Lifeline</strong><br><small>4 forest layers, food chains, decomposers vs. scavengers</small></span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" id="chk-light" onchange="toggleChapterCheck('light', this.checked)">
+          <span><strong>Light &amp; Optics</strong><br><small>VESSEL plane mirror, EVS vs. all-rounder mirrors &amp; lenses, VIBGYOR</small></span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" id="chk-heat" onchange="toggleChapterCheck('heat', this.checked)">
+          <span><strong>Heat &amp; Breezes</strong><br><small>4 thermometer ranges, conduction, convection, sea &amp; land breeze</small></span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" id="chk-electric" onchange="toggleChapterCheck('electric', this.checked)">
+          <span><strong>Electric Current &amp; Its Effects</strong><br><small>Conductors vs. insulators, circuit symbols, heating effect</small></span>
+        </label>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-secondary" onclick="exportRevisionSummary()">Download Revision Summary (.txt)</button>
+        <button type="button" class="btn btn-outline" id="btn-reset-progress" onclick="resetProgress(this)">Reset Saved Progress</button>
+        <span id="status-msg" class="kicker" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <footer class="doc-footer">
+      <p>
+        <strong>Source Material:</strong> Adapted from the YouTube revision marathon <em>"Class 7th II Complete Science in 1 Video II Toppers Toli II Marathon"</em> on PW Little Champs 6th, 7th &amp; 8th, featuring Ankita Rathore (Biology) and Pooja Ma’am (Physics). Note: Chemistry (<em>Wastewater Story</em>) and Physics (<em>Motion and Time</em>) were referenced in the opening agenda after the Electric Current unit.
+      </p>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const TOTAL_POLLS = 15;
+    const TOTAL_CHAPTERS = 6;
+
+    const appState = {
+      pollAnswers: {},
+      checkedChapters: {
+        transport: false,
+        reproduction: false,
+        forests: false,
+        light: false,
+        heat: false,
+        electric: false
+      },
+      circulationStep: 0,
+      mirrorDist: 2,
+      circuitSwitchOn: true,
+      circuitTwoCells: false,
+      circuitConductor: true
+    };
+
+    const circulationSteps = [
+      {
+        label: `Step 1 of 8 • Deoxygenated Return`,
+        title: `Superior & Inferior Vena Cava`,
+        desc: `Collects deoxygenated (CO₂-rich) blood from the upper and lower body and empties it into the Right Atrium.`,
+        highlightId: `svg-vc`
+      },
+      {
+        label: `Step 2 of 8 • Upper Right Chamber`,
+        title: `Right Atrium`,
+        desc: `Receives deoxygenated blood from the Vena Cava and pumps it downward into the Right Ventricle.`,
+        highlightId: `svg-ra`
+      },
+      {
+        label: `Step 3 of 8 • Lower Right Chamber`,
+        title: `Right Ventricle`,
+        desc: `Contracts to push deoxygenated blood out of the heart toward the lungs via the Pulmonary Artery.`,
+        highlightId: `svg-rv`
+      },
+      {
+        label: `Step 4 of 8 • Rule-Breaker Vessel #1`,
+        title: `Pulmonary Artery (Carries CO₂ Blood)`,
+        desc: `Normally arteries carry oxygenated blood, but the Pulmonary Artery breaks the rule — carrying deoxygenated blood from Right Ventricle to Lungs.`,
+        highlightId: `svg-pa`
+      },
+      {
+        label: `Step 5 of 8 • Rule-Breaker Vessel #2`,
+        title: `Pulmonary Vein (Carries O₂ Blood)`,
+        desc: `After the lungs load oxygen into hemoglobin, the Pulmonary Vein breaks the vein rule by carrying oxygenated blood back into the Left Atrium.`,
+        highlightId: `svg-pv`
+      },
+      {
+        label: `Step 6 of 8 • Upper Left Chamber`,
+        title: `Left Atrium`,
+        desc: `Receives freshly oxygenated blood from the Pulmonary Vein and sends it down into the Left Ventricle.`,
+        highlightId: `svg-la`
+      },
+      {
+        label: `Step 7 of 8 • Lower Left Chamber`,
+        title: `Left Ventricle`,
+        desc: `Pumps oxygenated blood out at high pressure into the largest artery in the body — the Aorta.`,
+        highlightId: `svg-lv`
+      },
+      {
+        label: `Step 8 of 8 • Systemic Delivery`,
+        title: `Aorta & Body Capillaries`,
+        desc: `The Aorta distributes oxygenated blood to thin-walled capillaries across every organ; veins with one-way valves then return depleted blood to repeat the loop.`,
+        highlightId: `svg-aorta`
+      }
+    ];
+
+    const asexualModes = {
+      binary: {
+        example: `Organism: Amoeba`,
+        title: `Binary Fission`,
+        desc: `A single parent cell divides evenly into two identical daughter cells at a time.`
+      },
+      multiple: {
+        example: `Organism: Plasmodium`,
+        title: `Multiple Fission`,
+        desc: `One parent cell splits internally into many daughter cells simultaneously before releasing them.`
+      },
+      budding: {
+        example: `Organism: Hydra`,
+        title: `Budding`,
+        desc: `A small outgrowth (bud) forms on the parent body, matures, and detaches as a new individual.`
+      },
+      frag: {
+        example: `Organism: Planaria`,
+        title: `Fragmentation`,
+        desc: `Each broken fragment of the parent body regenerates into a complete, independent organism.`
+      },
+      spore: {
+        example: `Organism: Fungi / Bread Mould`,
+        title: `Spore Formation`,
+        desc: `Tiny spores mature inside a round sporangium; when it bursts, spores scatter and germinate on moist surfaces.`
+      },
+      veg: {
+        example: `Organism: Potato & Flowering Plants`,
+        title: `Vegetative Propagation`,
+        desc: `New plants sprout directly from vegetative parts like potato eyes, stems, roots, or leaves without seeds.`
+      }
+    };
+
+    const flowerParts = {
+      stamen: {
+        tag: `Male Reproductive Part`,
+        title: `Stamen (Anther + Filament)`,
+        desc: `The slender <strong>filament</strong> holds up the bilobed <strong>anther</strong>, which produces yellow <strong>pollen grains</strong> (the male gametes).`
+      },
+      pistil: {
+        tag: `Female Reproductive Part`,
+        title: `Pistil (Stigma, Style & Ovary)`,
+        desc: `Sticky <strong>stigma</strong> catches pollen grains; the <strong>style</strong> leads down to the swollen <strong>ovary</strong>, which houses <strong>ovules</strong> (female gametes).`
+      },
+      petal: {
+        tag: `Accessory Whorl`,
+        title: `Petals`,
+        desc: `Brightly colored petals attract insect pollinators to the flower and shield the inner reproductive parts.`
+      },
+      sepal: {
+        tag: `Protective Base`,
+        title: `Sepals`,
+        desc: `Green leaf-like structures at the base that enclose and protect the delicate flower while it is still a bud.`
+      }
+    };
+
+    const forestLayers = {
+      emergent: {
+        tag: `Layer 1 • Highest Stratum`,
+        title: `Emergent Layer`,
+        desc: `The tallest and strongest trees tower above the rest of the forest to capture direct sunlight.`
+      },
+      canopy: {
+        tag: `Layer 2 • Forest Roof`,
+        title: `Canopy Layer`,
+        desc: `Forms the dense, shaded roof of the forest where most tree crowns meet, regulating sunlight and sheltering wildlife.`
+      },
+      understory: {
+        tag: `Layer 3 • Mid-Level`,
+        title: `Understory Layer`,
+        desc: `Shorter trees, saplings, and shade-tolerant shrubs growing beneath the canopy roof.`
+      },
+      floor: {
+        tag: `Layer 4 • Soil & Recycling`,
+        title: `Forest Floor`,
+        desc: `Covered in fallen leaves, ants, and decomposers (bacteria and fungi) that recycle dead organic matter back into fertile soil nutrients.`
+      }
+    };
+
+    const opticsData = {
+      plane: {
+        tag: `Mnemonic: VESSEL`,
+        title: `Plane Mirror`,
+        desc: `<strong>V</strong>irtual (not on screen), <strong>E</strong>rect (upright), <strong>S</strong>ame size, <strong>S</strong>ame distance behind the mirror, and <strong>L</strong>aterally inverted (left-to-right swap).`,
+        uses: `Key Applications: Dressing mirrors, periscopes.`,
+        shape: `M 180 40 L 180 240`,
+        back: `M 186 40 L 186 240`,
+        rays: `M 80 75 L 180 75 L 80 75 M 80 75 L 180 140 L 80 205`,
+        vrays: `M 180 75 L 280 75 M 180 140 L 280 75`,
+        imgX: 280,
+        imgTop: 75,
+        inverted: false,
+        caption: `PLANE MIRROR: EQUAL DISTANCE & SIZE`
+      },
+      concave_m: {
+        tag: `All-Rounder Mirror (Inward Curve)`,
+        title: `Concave Mirror`,
+        desc: `Reflects off an inward cave-like curve. Forms <strong>Real &amp; Inverted</strong> images (smaller or larger) as well as <strong>Virtual, Erect &amp; Magnified</strong> images when very close.`,
+        uses: `Key Applications: Vehicle headlights (parallel beam), torches, solar cookers, dentist & shaving mirrors.`,
+        shape: `M 192 40 Q 168 140 192 240`,
+        back: `M 198 40 Q 174 140 198 240`,
+        rays: `M 75 85 L 178 85 L 115 170 M 75 110 L 175 110 L 115 170`,
+        vrays: `M 178 85 L 230 50`,
+        imgX: 115,
+        imgTop: 185,
+        inverted: true,
+        caption: `CONCAVE MIRROR: CONVERGES RAYS`
+      },
+      convex_m: {
+        tag: `Always EVS (Outward Curve)`,
+        title: `Convex Mirror`,
+        desc: `Reflects off an outward bulge. <strong>ALWAYS</strong> forms an <strong>E</strong>rect, <strong>V</strong>irtual, and <strong>S</strong>maller image, packing a very wide area into one compact mirror.`,
+        uses: `Key Applications: Vehicle rear-view & side-view mirrors, parking & ATM safety mirrors.`,
+        shape: `M 172 40 Q 196 140 172 240`,
+        back: `M 178 40 Q 202 140 178 240`,
+        rays: `M 75 80 L 182 80 L 120 42 M 75 110 L 184 110 L 120 82`,
+        vrays: `M 182 80 L 245 118 M 184 110 L 245 118`,
+        imgX: 245,
+        imgTop: 108,
+        inverted: false,
+        caption: `CONVEX MIRROR: ALWAYS ERECT, VIRTUAL, SMALLER`
+      },
+      convex_l: {
+        tag: `Converging Lens (Thicker Middle)`,
+        title: `Convex Lens`,
+        desc: `Refracts and bends parallel light rays inward to meet at a focus. Forms both <strong>Real &amp; Inverted</strong> images and <strong>Virtual, Erect &amp; Magnified</strong> images.`,
+        uses: `Key Applications: Magnifying glasses, binoculars, cameras.`,
+        shape: `M 180 40 Q 205 140 180 240 Q 155 140 180 40 Z`,
+        back: ``,
+        rays: `M 60 85 L 180 85 L 280 185 M 60 115 L 180 115 L 280 185`,
+        vrays: ``,
+        imgX: 280,
+        imgTop: 185,
+        inverted: true,
+        caption: `CONVEX LENS: CONVERGES REFRACTED RAYS`
+      },
+      concave_l: {
+        tag: `Always EVS (Diverging Lens)`,
+        title: `Concave Lens`,
+        desc: `Thinner at the center and thicker at the edges; bends light rays outward (diverges). <strong>ALWAYS</strong> forms an <strong>E</strong>rect, <strong>V</strong>irtual, and <strong>S</strong>maller image.`,
+        uses: `Key Applications: Door peepholes, spectacles for myopia.`,
+        shape: `M 164 40 L 196 40 Q 178 140 196 240 L 164 240 Q 182 140 164 40 Z`,
+        back: ``,
+        rays: `M 60 80 L 180 80 L 300 40 M 60 115 L 180 115 L 300 100`,
+        vrays: `M 180 80 L 130 110 M 180 115 L 130 128`,
+        imgX: 130,
+        imgTop: 110,
+        inverted: false,
+        caption: `CONCAVE LENS: DIVERGES RAYS (ALWAYS EVS)`
+      }
+    };
+
+    const pollExplanations = {
+      1: `Correct! Plasma is the watery liquid component carrying RBCs, WBCs, and platelets.`,
+      2: `Correct! The aorta receives oxygenated blood from the left ventricle and is the body's largest artery.`,
+      3: `Correct! Xylem transports water and minerals unidirectionally from roots upward.`,
+      4: `Correct! In plants, asexual reproduction proceeds via vegetative propagation (stems, roots, leaves, potato eyes).`,
+      5: `Correct! Insects, wind, and water act as pollination agents; soil does not carry pollen.`,
+      6: `Correct! Winged seeds allow drumstick and maple seeds to glide long distances on wind.`,
+      7: `Correct! Plants and animals in a forest depend intimately on each other for food, oxygen, pollination, and nutrient recycling.`,
+      8: `Correct! The branchy upper part of a tree above its stem is called the crown.`,
+      9: `Correct! Frosted glass is translucent, letting light pass partially to cast a faint, blurred shadow.`,
+      10: `Correct! Plane mirror distance is equal on both sides: 2 m (you to mirror) + 2 m (mirror to image) = 4 m.`,
+      11: `Correct! Left-to-right swapping in a plane mirror is called lateral inversion.`,
+      12: `Correct! A concave reflector focuses light from the bulb into a bright, parallel forward beam.`,
+      13: `Correct! Weather reports use a Maximum–Minimum thermometer to record a place's daily extremes.`,
+      14: `Correct! Cool nighttime air blowing from the land toward the sea is a land breeze.`,
+      15: `Correct! Copper is a metal and a good conductor of electricity; rubber, dry wood, and glass are insulators.`
+    };
+
+    function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        window.notebookAppApi.setAppState(appState).catch(function() {});
+      }
+    }
+
+    function updateSummaryKPIs() {
+      let correctCount = 0;
+      let answeredCount = 0;
+      for (const key in appState.pollAnswers) {
+        if (Object.prototype.hasOwnProperty.call(appState.pollAnswers, key)) {
+          answeredCount += 1;
+          if (appState.pollAnswers[key].correct) correctCount += 1;
+        }
+      }
+      const quizEl = document.getElementById('kpi-quiz-score');
+      const quizNote = document.getElementById('kpi-quiz-note');
+      if (quizEl) quizEl.textContent = `${correctCount} / ${TOTAL_POLLS}`;
+      if (quizNote) {
+        quizNote.textContent = answeredCount === 0
+          ? `Answer inline polls below`
+          : `${answeredCount} of ${TOTAL_POLLS} polls answered`;
+      }
+
+      let mastered = 0;
+      for (const ch in appState.checkedChapters) {
+        if (appState.checkedChapters[ch]) mastered += 1;
+      }
+      const mastEl = document.getElementById('kpi-mastery-count');
+      const mastNote = document.getElementById('kpi-mastery-note');
+      if (mastEl) mastEl.textContent = `${mastered} / ${TOTAL_CHAPTERS}`;
+      if (mastNote) {
+        mastNote.textContent = mastered === TOTAL_CHAPTERS
+          ? `All marathon chapters complete`
+          : `Saved automatically`;
+      }
+    }
+
+    function setCirculationStep(idx) {
+      const len = circulationSteps.length;
+      const safeIdx = ((idx % len) + len) % len;
+      appState.circulationStep = safeIdx;
+      const s = circulationSteps[safeIdx];
+
+      const lbl = document.getElementById('circ-step-label');
+      const ttl = document.getElementById('circ-step-title');
+      const dsc = document.getElementById('circ-step-desc');
+      if (lbl) lbl.textContent = s.label;
+      if (ttl) ttl.textContent = s.title;
+      if (dsc) dsc.textContent = s.desc;
+
+      const ids = ['svg-vc', 'svg-ra', 'svg-rv', 'svg-pa', 'svg-pv', 'svg-la', 'svg-lv', 'svg-aorta'];
+      ids.forEach(function(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const isTarget = id === s.highlightId;
+        if (el.tagName === 'rect') {
+          el.setAttribute('stroke-width', isTarget ? '4' : '2');
+          el.setAttribute('stroke', isTarget ? 'var(--tertiary)' : 'var(--outline)');
+        } else {
+          el.setAttribute('stroke-width', isTarget ? '7' : '4');
+        }
+      });
+      persistState();
+    }
+
+    function stepCirculation(delta) {
+      setCirculationStep(appState.circulationStep + delta);
+    }
+
+    function selectAsexual(modeKey, btnEl) {
+      const data = asexualModes[modeKey];
+      if (!data) return;
+      const ex = document.getElementById('asex-example');
+      const tt = document.getElementById('asex-title');
+      const ds = document.getElementById('asex-desc');
+      if (ex) ex.textContent = data.example;
+      if (tt) tt.textContent = data.title;
+      if (ds) ds.textContent = data.desc;
+
+      const container = document.getElementById('asexual-btns');
+      if (container) {
+        container.querySelectorAll('button').forEach(function(b) {
+          b.setAttribute('aria-pressed', 'false');
+        });
+      }
+      if (btnEl) btnEl.setAttribute('aria-pressed', 'true');
+    }
+
+    function selectFlowerPart(partKey) {
+      const part = flowerParts[partKey];
+      if (!part) return;
+      const tag = document.getElementById('flower-part-tag');
+      const title = document.getElementById('flower-part-title');
+      const desc = document.getElementById('flower-part-desc');
+      if (tag) tag.textContent = part.tag;
+      if (title) title.textContent = part.title;
+      if (desc) desc.innerHTML = part.desc;
+    }
+
+    function setPollinationMode(mode) {
+      const btnSelf = document.getElementById('btn-self-poll');
+      const btnCross = document.getElementById('btn-cross-poll');
+      const text = document.getElementById('pollination-mode-text');
+      const arrow = document.getElementById('svg-poll-arrow');
+      if (btnSelf) btnSelf.setAttribute('aria-pressed', mode === 'self' ? 'true' : 'false');
+      if (btnCross) btnCross.setAttribute('aria-pressed', mode === 'cross' ? 'true' : 'false');
+      if (arrow) {
+        arrow.setAttribute('d', mode === 'self' ? 'M 115 92 Q 145 48 175 78' : 'M 30 30 Q 110 24 175 78');
+      }
+      if (text) {
+        text.innerHTML = mode === 'self'
+          ? `<strong>Self-Pollination:</strong> Pollen transfers from anther to stigma of the <em>same flower</em> OR another flower on the <em>same plant</em>. After fertilization, pollen + ovule form a <strong>zygote</strong>, the ovary grows into a <strong>fruit</strong>, and ovules form <strong>seeds</strong>.`
+          : `<strong>Cross-Pollination:</strong> Pollen travels between flowers on <em>two different plants</em> of the same species, carried by insects, wind, or water — increasing genetic variation.`;
+      }
+    }
+
+    function selectForestLayer(layerKey) {
+      const layer = forestLayers[layerKey];
+      if (!layer) return;
+      const tag = document.getElementById('forest-layer-tag');
+      const title = document.getElementById('forest-layer-title');
+      const desc = document.getElementById('forest-layer-desc');
+      if (tag) tag.textContent = layer.tag;
+      if (title) title.textContent = layer.title;
+      if (desc) desc.textContent = layer.desc;
+    }
+
+    function selectOptic(key, btnEl) {
+      const d = opticsData[key];
+      if (!d) return;
+      const tag = document.getElementById('optic-tag');
+      const title = document.getElementById('optic-title');
+      const desc = document.getElementById('optic-desc');
+      const uses = document.getElementById('optic-uses');
+      if (tag) tag.textContent = d.tag;
+      if (title) title.textContent = d.title;
+      if (desc) desc.innerHTML = d.desc;
+      if (uses) uses.textContent = d.uses;
+
+      const btns = document.getElementById('optics-btns');
+      if (btns) {
+        btns.querySelectorAll('button').forEach(function(b) {
+          b.setAttribute('aria-pressed', 'false');
+        });
+      }
+      if (btnEl) btnEl.setAttribute('aria-pressed', 'true');
+
+      const distBox = document.getElementById('plane-distance-box');
+      if (distBox) distBox.hidden = key !== 'plane';
+
+      const shape = document.getElementById('optic-shape');
+      const back = document.getElementById('optic-back');
+      const rays = document.getElementById('optic-rays');
+      const vrays = document.getElementById('optic-virtual-rays');
+      const imgLine = document.getElementById('optic-img-arrow');
+      const imgTip = document.getElementById('optic-img-tip');
+      const cap = document.getElementById('optic-svg-caption');
+
+      if (shape) {
+        shape.setAttribute('d', d.shape);
+        shape.setAttribute('fill', key.indexOf('_l') !== -1 ? 'var(--surface-container-high)' : 'none');
+      }
+      if (back) back.setAttribute('d', d.back);
+      if (rays) rays.setAttribute('d', d.rays);
+      if (vrays) vrays.setAttribute('d', d.vrays);
+      if (imgLine && imgTip) {
+        imgLine.setAttribute('x1', String(d.imgX));
+        imgLine.setAttribute('x2', String(d.imgX));
+        imgLine.setAttribute('y2', String(d.imgTop));
+        if (d.inverted) {
+          imgTip.setAttribute('points', `${d.imgX},${d.imgTop + 7} ${d.imgX - 6},${d.imgTop - 5} ${d.imgX + 6},${d.imgTop - 5}`);
+        } else {
+          imgTip.setAttribute('points', `${d.imgX},${d.imgTop - 7} ${d.imgX - 6},${d.imgTop + 5} ${d.imgX + 6},${d.imgTop + 5}`);
+        }
+      }
+      if (cap) cap.textContent = d.caption;
+    }
+
+    function updateMirrorDistance(val) {
+      const dist = parseFloat(val);
+      if (isNaN(dist)) return;
+      appState.mirrorDist = dist;
+      const objEl = document.getElementById('dist-obj-mirror');
+      const imgEl = document.getElementById('dist-mirror-img');
+      const totEl = document.getElementById('dist-total');
+      if (objEl) objEl.textContent = `${dist.toFixed(1)} m`;
+      if (imgEl) imgEl.textContent = `${dist.toFixed(1)} m`;
+      if (totEl) totEl.textContent = `${(dist * 2).toFixed(1)} m`;
+      persistState();
+    }
+
+    function setBreeze(mode) {
+      const isDay = mode === 'day';
+      const btnDay = document.getElementById('btn-sea-breeze');
+      const btnNight = document.getElementById('btn-land-breeze');
+      if (btnDay) btnDay.setAttribute('aria-pressed', isDay ? 'true' : 'false');
+      if (btnNight) btnNight.setAttribute('aria-pressed', !isDay ? 'true' : 'false');
+
+      const tag = document.getElementById('breeze-tag');
+      const title = document.getElementById('breeze-title');
+      const desc = document.getElementById('breeze-desc');
+      if (tag) tag.textContent = isDay ? `Daytime Convection Cycle` : `Nighttime Convection Cycle`;
+      if (title) title.textContent = isDay ? `Sea Breeze: Cool Air Blows From Sea → Land` : `Land Breeze: Cool Air Blows From Land → Sea`;
+      if (desc) {
+        desc.textContent = isDay
+          ? `Under the daytime sun, land heats faster than sea water. Warm air above the hot land rises, and cooler air from over the sea rushes inward to fill its place.`
+          : `At night, land cools faster while sea water stays warmer. Warm air rises over the warmer sea, drawing cooler air outward from the land toward the sea.`;
+      }
+
+      const sky = document.getElementById('breeze-sky');
+      const orb = document.getElementById('breeze-orb');
+      const orbLbl = document.getElementById('breeze-orb-label');
+      const landLbl = document.getElementById('breeze-land-lbl');
+      const seaLbl = document.getElementById('breeze-sea-lbl');
+      const rise = document.getElementById('breeze-rise');
+      const riseTip = document.getElementById('breeze-rise-tip');
+      const riseTxt = document.getElementById('breeze-rise-txt');
+      const flow = document.getElementById('breeze-flow');
+      const flowTip = document.getElementById('breeze-flow-tip');
+      const flowTxt = document.getElementById('breeze-flow-txt');
+
+      if (sky) sky.setAttribute('fill', isDay ? 'var(--surface-container-high)' : 'var(--surface-container)');
+      if (orb) orb.setAttribute('fill', isDay ? 'var(--primary-container)' : 'var(--surface-container-low)');
+      if (orbLbl) orbLbl.textContent = isDay ? `SUN` : `MOON`;
+      if (landLbl) landLbl.textContent = isDay ? `HOT LAND` : `COOLER LAND`;
+      if (seaLbl) seaLbl.textContent = isDay ? `COOLER SEA` : `WARMER SEA`;
+
+      const riseX = isDay ? 100 : 280;
+      if (rise) rise.setAttribute('d', `M ${riseX} 190 L ${riseX} 100`);
+      if (riseTip) riseTip.setAttribute('points', `${riseX},90 ${riseX - 7},104 ${riseX + 7},104`);
+      if (riseTxt) riseTxt.setAttribute('x', String(riseX));
+
+      if (flow && flowTip && flowTxt) {
+        if (isDay) {
+          flow.setAttribute('d', `M 270 165 L 130 165`);
+          flowTip.setAttribute('points', `120,165 134,158 134,172`);
+          flowTxt.textContent = `← COOL SEA BREEZE`;
+        } else {
+          flow.setAttribute('d', `M 110 165 L 250 165`);
+          flowTip.setAttribute('points', `260,165 246,158 246,172`);
+          flowTxt.textContent = `COOL LAND BREEZE →`;
+        }
+      }
+    }
+
+    function renderCircuit() {
+      const swOn = appState.circuitSwitchOn;
+      const twoCells = appState.circuitTwoCells;
+      const cond = appState.circuitConductor;
+      const glowing = swOn && cond;
+
+      const btnSw = document.getElementById('btn-switch');
+      const btnBat = document.getElementById('btn-battery');
+      const btnCond = document.getElementById('btn-conductor');
+      if (btnSw) btnSw.textContent = swOn ? `Switch: ON (Closed)` : `Switch: OFF (Open)`;
+      if (btnBat) btnBat.textContent = twoCells ? `Power: 2-Cell Battery` : `Power: 1 Cell`;
+      if (btnCond) btnCond.textContent = cond ? `Wire: Copper (Conductor)` : `Wire: Rubber (Insulator)`;
+
+      const swArm = document.getElementById('svg-switch-arm');
+      const swLbl = document.getElementById('svg-switch-lbl');
+      const cell2 = document.getElementById('svg-cell-2');
+      const pwrLbl = document.getElementById('svg-power-lbl');
+      const bulbCircle = document.getElementById('svg-bulb-circle');
+      const spikes = document.getElementById('svg-bulb-spikes');
+      const bulbLbl = document.getElementById('svg-bulb-lbl');
+      const wireLbl = document.getElementById('svg-wire-lbl');
+
+      if (swArm) {
+        swArm.setAttribute('x2', swOn ? '220' : '210');
+        swArm.setAttribute('y2', swOn ? '65' : '38');
+      }
+      if (swLbl) swLbl.textContent = swOn ? `SWITCH ON (CLOSED)` : `SWITCH OFF (OPEN)`;
+      if (cell2) cell2.hidden = !twoCells;
+      if (pwrLbl) pwrLbl.textContent = twoCells ? `BATTERY` : `CELL`;
+      if (bulbCircle) bulbCircle.setAttribute('fill', glowing ? 'var(--primary-container)' : 'var(--surface-container)');
+      if (spikes) spikes.style.display = glowing ? 'inline' : 'none';
+      if (bulbLbl) bulbLbl.textContent = glowing ? (twoCells ? `BULB GLOWING BRIGHTLY` : `BULB GLOWING`) : `BULB OFF`;
+      if (wireLbl) wireLbl.textContent = cond ? `COPPER WIRE` : `RUBBER STRIP`;
+
+      const tag = document.getElementById('circ-status-tag');
+      const title = document.getElementById('circ-status-title');
+      const desc = document.getElementById('circ-status-desc');
+      if (tag && title && desc) {
+        if (!swOn) {
+          tag.textContent = `Circuit State: Open / Incomplete`;
+          title.textContent = `Bulb Off — Switch Open`;
+          desc.textContent = `Because the switch is OFF, the conducting path is broken. Electrons cannot flow around the loop and the bulb stays unlit (no glow spikes).`;
+        } else if (!cond) {
+          tag.textContent = `Circuit State: Blocked by Insulator`;
+          title.textContent = `Bulb Off — Insulator Inserted`;
+          desc.textContent = `Even with the switch closed, rubber is an insulator that does not allow electric current to pass through it.`;
+        } else {
+          tag.textContent = `Circuit State: Complete / Closed`;
+          title.textContent = twoCells ? `Bulb Glows Brightly — 2-Cell Battery` : `Bulb Glows — Current Flowing`;
+          desc.textContent = `With the switch closed and a copper conductor in place, electrons flow from negative to positive, lighting the bulb and generating heat via the heating effect.`;
+        }
+      }
+    }
+
+    function toggleCircuitSwitch() {
+      appState.circuitSwitchOn = !appState.circuitSwitchOn;
+      renderCircuit();
+      persistState();
+    }
+
+    function toggleBatteryCells() {
+      appState.circuitTwoCells = !appState.circuitTwoCells;
+      renderCircuit();
+      persistState();
+    }
+
+    function toggleConductorType() {
+      appState.circuitConductor = !appState.circuitConductor;
+      renderCircuit();
+      persistState();
+    }
+
+    function applyPollVisual(pollId, chosenKey, correctKey) {
+      const card = document.getElementById(`poll-${pollId}`);
+      const fb = document.getElementById(`poll-fb-${pollId}`);
+      if (!card || !fb) return;
+
+      const isCorrect = chosenKey === correctKey;
+      const buttons = card.querySelectorAll('.poll-option');
+      const map = ['A', 'B', 'C', 'D'];
+      buttons.forEach(function(btn, idx) {
+        const key = map[idx];
+        btn.classList.remove('is-correct', 'is-wrong');
+        if (key === correctKey) btn.classList.add('is-correct');
+        else if (key === chosenKey && !isCorrect) btn.classList.add('is-wrong');
+      });
+
+      fb.hidden = false;
+      fb.className = `poll-feedback ${isCorrect ? 'ok' : 'err'}`;
+      fb.textContent = isCorrect
+        ? pollExplanations[pollId]
+        : `Not quite (Option ${correctKey} is right). ${pollExplanations[pollId]}`;
+    }
+
+    function answerPoll(pollId, chosenKey, correctKey) {
+      const isCorrect = chosenKey === correctKey;
+      appState.pollAnswers[String(pollId)] = { chosen: chosenKey, correctKey: correctKey, correct: isCorrect };
+      applyPollVisual(pollId, chosenKey, correctKey);
+      updateSummaryKPIs();
+      persistState();
+    }
+
+    function toggleChapterCheck(chapterKey, isChecked) {
+      appState.checkedChapters[chapterKey] = Boolean(isChecked);
+      updateSummaryKPIs();
+      persistState();
+    }
+
+    function exportRevisionSummary() {
+      let correctCount = 0;
+      for (const k in appState.pollAnswers) {
+        if (appState.pollAnswers[k].correct) correctCount += 1;
+      }
+      const lines = [
+        `CLASS 7 SCIENCE MARATHON — REVISION SUMMARY`,
+        `==========================================`,
+        `Marathon Polls Correct: ${correctCount} / ${TOTAL_POLLS}`,
+        ``,
+        `Chapter Checklist:`
+      ];
+      for (const ch in appState.checkedChapters) {
+        lines.push(`- [${appState.checkedChapters[ch] ? 'x' : ' '}] ${ch}`);
+      }
+      const text = lines.join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: text,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'class7_science_revision_summary.txt'
+        });
+      }
+      const msg = document.getElementById('status-msg');
+      if (msg) msg.textContent = `Summary prepared (${correctCount}/${TOTAL_POLLS} polls correct).`;
+    }
+
+    function resetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Click again to confirm reset`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `Reset Saved Progress`;
+
+      appState.pollAnswers = {};
+      for (const ch in appState.checkedChapters) {
+        appState.checkedChapters[ch] = false;
+        const chk = document.getElementById(`chk-${ch}`);
+        if (chk) chk.checked = false;
+      }
+      for (let i = 1; i <= TOTAL_POLLS; i += 1) {
+        const card = document.getElementById(`poll-${i}`);
+        const fb = document.getElementById(`poll-fb-${i}`);
+        if (card) {
+          card.querySelectorAll('.poll-option').forEach(function(b) {
+            b.classList.remove('is-correct', 'is-wrong');
+          });
+        }
+        if (fb) fb.hidden = true;
+      }
+      setCirculationStep(0);
+      updateMirrorDistance(2);
+      const slider = document.getElementById('mirror-dist-slider');
+      if (slider) slider.value = '2';
+      appState.circuitSwitchOn = true;
+      appState.circuitTwoCells = false;
+      appState.circuitConductor = true;
+      renderCircuit();
+      updateSummaryKPIs();
+      persistState();
+
+      const msg = document.getElementById('status-msg');
+      if (msg) msg.textContent = `All saved progress cleared.`;
+    }
+
+    function restoreUI() {
+      for (const pid in appState.pollAnswers) {
+        const entry = appState.pollAnswers[pid];
+        if (entry && entry.chosen && entry.correctKey) {
+          applyPollVisual(pid, entry.chosen, entry.correctKey);
+        }
+      }
+      for (const ch in appState.checkedChapters) {
+        const chk = document.getElementById(`chk-${ch}`);
+        if (chk) chk.checked = Boolean(appState.checkedChapters[ch]);
+      }
+      setCirculationStep(appState.circulationStep || 0);
+      const slider = document.getElementById('mirror-dist-slider');
+      if (slider) slider.value = String(appState.mirrorDist || 2);
+      updateMirrorDistance(appState.mirrorDist || 2);
+      renderCircuit();
+      updateSummaryKPIs();
+    }
+
+    function setupScrollReveals() {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(function(el) { el.classList.add('visible'); });
+        return;
+      }
+      const obs = new IntersectionObserver(function(entries, observer) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      els.forEach(function(el) { obs.observe(el); });
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.pollAnswers) appState.pollAnswers = saved.pollAnswers;
+            if (saved.checkedChapters) Object.assign(appState.checkedChapters, saved.checkedChapters);
+            if (typeof saved.circulationStep === 'number') appState.circulationStep = saved.circulationStep;
+            if (typeof saved.mirrorDist === 'number') appState.mirrorDist = saved.mirrorDist;
+            if (typeof saved.circuitSwitchOn === 'boolean') appState.circuitSwitchOn = saved.circuitSwitchOn;
+            if (typeof saved.circuitTwoCells === 'boolean') appState.circuitTwoCells = saved.circuitTwoCells;
+            if (typeof saved.circuitConductor === 'boolean') appState.circuitConductor = saved.circuitConductor;
+          }
+        } catch (e) {}
+      }
+
+      restoreUI();
+      setupScrollReveals();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
